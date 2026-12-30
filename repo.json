@@ -1,6 +1,38 @@
 [
   {
     "Author": "baanderson40",
+    "Name": "Aetherial Eviction",
+    "InternalName": "AetherialEviction",
+    "AssemblyVersion": "0.1.0.0",
+    "Description": "Trims the FFXIV client's memory, stops background rendering, restores window placement, labels character config folders, and automatically logs back in after disconnects. Use /ae to open.",
+    "ApplicableVersion": "any",
+    "RepoUrl": "https://github.com/baanderson40/Aetherial-Eviction",
+    "Tags": [
+      "performance",
+      "memory",
+      "utility",
+      "login"
+    ],
+    "DalamudApiLevel": 15,
+    "LoadRequiredState": 0,
+    "LoadSync": false,
+    "CanUnloadAsync": false,
+    "LoadPriority": 0,
+    "IconUrl": "https://raw.githubusercontent.com/baanderson40/Aetherial-Eviction/main/images/icon.png",
+    "Punchline": "Reduce resource pressure across multiple FFXIV clients.",
+    "AcceptsFeedback": true,
+    "FeedbackMessage": "Please report issues or suggestions via GitHub.",
+    "IsHide": false,
+    "IsTestingExclusive": false,
+    "DownloadLinkInstall": "https://github.com/baanderson40/Aetherial-Eviction/releases/download/v0.1.0.0/latest.zip",
+    "DownloadLinkUpdate": "https://github.com/baanderson40/Aetherial-Eviction/releases/download/v0.1.0.0/latest.zip",
+    "DownloadLinkTesting": "https://github.com/baanderson40/Aetherial-Eviction/releases/download/v0.1.0.0/latest.zip",
+    "DownloadCount": 0,
+    "LastUpdate": 1798653834,
+    "Changelog": "**Full Changelog**: https://github.com/baanderson40/Aetherial-Eviction/commits/v0.1.0.0"
+  },
+  {
+    "Author": "baanderson40",
     "Name": "PlotWatch",
     "InternalName": "PlotWatch",
     "AssemblyVersion": "0.1.0.0",
@@ -26,7 +58,7 @@
     "DownloadLinkInstall": "https://github.com/baanderson40/PlotWatch/releases/download/v0.1.0.0/latest.zip",
     "DownloadLinkUpdate": "https://github.com/baanderson40/PlotWatch/releases/download/v0.1.0.0/latest.zip",
     "DownloadLinkTesting": "https://github.com/baanderson40/PlotWatch/releases/download/v0.1.0.0/latest.zip",
-    "DownloadCount": 0,
+    "DownloadCount": 2,
     "LastUpdate": 1798651106,
     "Changelog": "**Full Changelog**: https://github.com/baanderson40/PlotWatch/commits/v0.1.0.0"
   },
@@ -57,7 +89,7 @@
     "DownloadLinkInstall": "https://github.com/baanderson40/Waitingway/releases/download/v0.1.0.0/latest.zip",
     "DownloadLinkUpdate": "https://github.com/baanderson40/Waitingway/releases/download/v0.1.0.0/latest.zip",
     "DownloadLinkTesting": "https://github.com/baanderson40/Waitingway/releases/download/v0.1.0.0/latest.zip",
-    "DownloadCount": 2,
+    "DownloadCount": 3,
     "LastUpdate": 1798646146,
     "Changelog": "**Full Changelog**: https://github.com/baanderson40/Waitingway/commits/v0.1.0.0"
   }
