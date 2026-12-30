@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Standard plugin csproj baseline. Merge into <Project>/<Project>.csproj; keep plugin-specific
+  references and targets. Replace PROJECT / REPO placeholders.
+  <Version> is the single source of truth: bump it in a commit, then tag v<Version>.
+-->
+<Project Sdk="Dalamud.NET.Sdk/15.0.0">
+    <PropertyGroup>
+        <Version>0.1.0.0</Version>
+        <TargetFramework>net10.0-windows</TargetFramework>
+        <Platforms>x64</Platforms>
+        <LangVersion>latest</LangVersion>
+        <Nullable>enable</Nullable>
+        <ImplicitUsings>enable</ImplicitUsings>
+        <ProduceReferenceAssembly>false</ProduceReferenceAssembly>
+        <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+        <IsPackable>false</IsPackable>
+        <Authors>baanderson40</Authors>
+        <Product>PROJECT</Product>
+        <PackageProjectUrl>https://github.com/baanderson40/REPO</PackageProjectUrl>
+        <PackageLicenseExpression>AGPL-3.0-or-later</PackageLicenseExpression>
+        <!-- Optional, only if the plugin needs it: <AllowUnsafeBlocks>true</AllowUnsafeBlocks> -->
+    </PropertyGroup>
+
+    <ItemGroup>
+        <!-- Dalamud loads a dev plugin's icon from images/icon.png next to the DLL. -->
+        <Content Include="..\images\icon.png" Link="images\icon.png" CopyToOutputDirectory="PreserveNewest" Visible="false" />
+    </ItemGroup>
+</Project>

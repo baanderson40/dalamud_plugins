@@ -1,0 +1,16 @@
+{
+  "Author": "baanderson40",
+  "Name": "Display Name",
+  "InternalName": "PROJECT",
+  "Punchline": "One short sentence, under 100 characters.",
+  "Description": "Two to four sentences: what it does, required plugins, and the main command. Use /command to open.",
+  "ApplicableVersion": "any",
+  "RepoUrl": "https://github.com/baanderson40/REPO",
+  "IconUrl": "https://raw.githubusercontent.com/baanderson40/REPO/DEFAULT_BRANCH/images/icon.png",
+  "Tags": [
+    "tag1",
+    "tag2"
+  ],
+  "AcceptsFeedback": true,
+  "FeedbackMessage": "Please report issues or suggestions via GitHub."
+}

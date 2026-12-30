@@ -1,0 +1,33 @@
+{
+  "$comment": "Plugins published in repo.json. scripts/build_repo.py reads this file; scripts/release.sh uses it to find project paths. Optional keys: asset (default latest.zip), tagPrefix (default v), workflow (default release.yml), internalName (manifest json name inside the zip, default project), downloadCountOffset (downloads from deleted historical releases), enabled (default true).",
+  "plugins": [
+    {
+      "repo": "baanderson40/Aetherial-Eviction",
+      "project": "AetherialEviction"
+    },
+    {
+      "repo": "baanderson40/GatherBuddyEvolved",
+      "project": "GatherBuddy",
+      "internalName": "GatherBuddyEvolved",
+      "asset": "GatherBuddyEvolved.zip",
+      "workflow": "publish.yaml"
+    },
+    {
+      "repo": "baanderson40/PlotWatch",
+      "project": "PlotWatch"
+    },
+    {
+      "repo": "baanderson40/Retainer-Repricer",
+      "project": "RetainerRepricer",
+      "downloadCountOffset": 178
+    },
+    {
+      "repo": "baanderson40/Tradesies",
+      "project": "Tradesies"
+    },
+    {
+      "repo": "baanderson40/Waitingway",
+      "project": "Waitingway"
+    }
+  ]
+}
