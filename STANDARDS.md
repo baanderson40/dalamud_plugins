@@ -27,6 +27,20 @@ scripts/release.sh <repo-dir> <version>  ──►  (run from here; pushes tag v
 - **No manual `repo.json` edits.** The workflow overwrites them.
 - Dispatch needs the `REPO_DISPATCH_TOKEN` secret in each plugin repo. See [Dispatch token setup](#dispatch-token-setup). Without it, releases still publish, and `repo.json` catches up on the next scheduled run (up to 12h later).
 
+### Checking a release
+
+`scripts/release.sh` checks the result itself. After the release run, it reports:
+
+- `Dispatch sent to baanderson40/dalamud_plugins.` Then it waits up to 4 minutes for `repo.json` to list the new version, usually about 1 minute.
+- `Warning: REPO_DISPATCH_TOKEN is not set ...` when the notify step was skipped. `repo.json` updates on the 12h schedule.
+- An error when the notify step failed, usually a token without access to `dalamud_plugins` or an expired token.
+
+Checking by hand:
+
+- In the plugin's Release run, **Notify plugin repository** should be ✅. The **Warn: dispatch token missing** step (named `Dispatch skipped` in older copies) is *supposed* to be skipped. Skipped means the token was present.
+- `dalamud_plugins` Actions should show an **Update repo.json** run with event `repository_dispatch`.
+- Read `repo.json` through GitHub (`gh api repos/baanderson40/dalamud_plugins/contents/repo.json -H 'Accept: application/vnd.github.raw'`). The `raw.githubusercontent.com` URL is cached for a few minutes and can show the old version.
+
 ### Dispatch token setup
 
 A plugin repo's built-in workflow token can only act on that repo. To tell `dalamud_plugins` "a release just happened", the plugin workflow needs a token that is allowed to act on `dalamud_plugins`. That token is a fine-grained personal access token (PAT), stored as a secret in each plugin repo. It is never printed in logs.
@@ -123,7 +137,7 @@ Then update any `master` references: raw `IconUrl`s, README links, workflow bran
 
 ## Gaps per repository
 
-Status: ✅ meets standard · ⚠️ partial · ❌ missing. The table is the initial audit; the checklists below track progress. Waitingway is fully done.
+Status: ✅ meets standard · ⚠️ partial · ❌ missing. The table is the initial audit; the checklists below track progress. Waitingway and PlotWatch are fully done.
 
 | | Aetherial Eviction | GatherBuddyEvolved | PlotWatch | Retainer Repricer | Tradesies | Waitingway |
 |---|---|---|---|---|---|---|
@@ -168,16 +182,18 @@ Status: ✅ meets standard · ⚠️ partial · ❌ missing. The table is the in
 - [ ] README: add an Installation section with the custom repo URL. Keep the Apache-2.0 license.
 - [ ] AGENTS.md: add the release section, with `publish.yaml` instead of `release.yml`.
 
-### PlotWatch (`baanderson40/PlotWatch`)
+### PlotWatch (`baanderson40/PlotWatch`) ✅ released v0.1.0.0
 
-- [ ] Create `PlotWatch/PlotWatch.json` from the template. Move Name, Author, Punchline, Description and Tags out of the csproj. Set Author to `baanderson40`.
-- [ ] csproj: apply the baseline. Keep the BuildId metadata and message targets. Add the icon content.
-- [ ] Add `images/icon.png`. **Owner supplies.**
-- [ ] Add `PlotWatch.sln` at the root with `PlotWatch` and `PlotWatch.Tests`, with x64 solution platforms (see [Solution](#solution)).
-- [ ] Replace `PlotWatch-Plan.md` with `README.md` from the template. Move the plan to `docs/` or delete it if it isn't meant to be public.
-- [ ] Add `.editorconfig` and `.gitattributes`, and align `.gitignore`.
-- [ ] Add `release.yml` (`PROJECT=PlotWatch`, `ASSEMBLY=PlotWatch`, `TEST_COMMAND` for `PlotWatch.Tests`) and `build.yml`.
-- [ ] AGENTS.md: add the release section.
+- [x] Create `PlotWatch/PlotWatch.json` from the template. Move Name, Author, Punchline, Description and Tags out of the csproj. Set Author to `baanderson40`.
+- [x] csproj: apply the baseline. Keep the BuildId metadata and message targets. Add the icon content.
+- [x] Add `images/icon.png`. **Owner supplies.**
+- [x] Add `PlotWatch.sln` at the root with `PlotWatch` and `PlotWatch.Tests`, with x64 solution platforms (see [Solution](#solution)).
+- [x] Replace `PlotWatch-Plan.md` with `README.md` from the template. Move the plan to `docs/` or delete it if it isn't meant to be public.
+- [x] Add `.editorconfig` and `.gitattributes`, and align `.gitignore`.
+- [x] Add `release.yml` (`PROJECT=PlotWatch`, `ASSEMBLY=PlotWatch`, `TEST_COMMAND` for `PlotWatch.Tests`) and `build.yml`.
+- [x] AGENTS.md: add the release section.
+- [x] Released `v0.1.0.0`; listed in `repo.json`; dispatch confirmed.
+- [ ] Optional: rename the workflow step `Dispatch skipped` to `Warn: dispatch token missing` (cosmetic).
 
 ### Retainer Repricer (`baanderson40/Retainer-Repricer`)
 
@@ -212,6 +228,7 @@ Status: ✅ meets standard · ⚠️ partial · ❌ missing. The table is the in
 - [x] AGENTS.md: add the release section.
 - [x] Add `Debug|x64` / `Release|x64` solution platforms to `Waitingway.sln` (`5b895a7`).
 - [x] Released `v0.1.0.0`; listed in `repo.json`; dispatch confirmed.
+- [ ] Optional: rename the workflow step `Dispatch skipped` to `Warn: dispatch token missing` (cosmetic).
 
 ### dalamud_plugins (this repo)
 
@@ -233,7 +250,7 @@ Status: ✅ meets standard · ⚠️ partial · ❌ missing. The table is the in
 | # | Decision | Repo | Status |
 |---|---|---|---|
 | 1 | Uncommitted auto-login work | Aetherial Eviction | ✅ Commit it |
-| 2 | Icons | AE, PlotWatch, Waitingway | ⏳ Owner supplies `images/icon.png` (Waitingway done); agents wire up csproj and `IconUrl` |
+| 2 | Icons | AE, PlotWatch, Waitingway | ⏳ Owner supplies `images/icon.png` (Waitingway, PlotWatch done); agents wire up csproj and `IconUrl` |
 | 3 | dev/testing branch flow | Retainer Repricer | ✅ Drop it; release from `main` |
 | 4 | Root `manifest.json` | GatherBuddyEvolved | ⏳ Owner reviewing; agent leaves it and reports its usages |
 | 5 | Tradesies license | Tradesies | ✅ AGPL-3.0-or-later, same as the other repos |

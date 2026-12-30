@@ -42,13 +42,13 @@ cd "$(git rev-parse --show-toplevel 2>/dev/null)" || fail "$REPO_DIR is not a gi
 ORIGIN_URL="$(git remote get-url origin)"
 GH_REPO="$(printf '%s' "$ORIGIN_URL" | sed -E 's#^(https://github.com/|git@github.com:)##; s#\.git$##; s#/$##')"
 
-read -r PROJECT TAG_PREFIX WORKFLOW < <(python3 - "$PLUGINS_JSON" "$GH_REPO" <<'PY'
+read -r PROJECT TAG_PREFIX WORKFLOW INTERNAL_NAME < <(python3 - "$PLUGINS_JSON" "$GH_REPO" <<'PY'
 import json, sys
 config = json.load(open(sys.argv[1], encoding="utf-8"))
 repo = sys.argv[2].lower()
 for p in config["plugins"]:
     if p["repo"].lower() == repo:
-        print(p["project"], p.get("tagPrefix", "v"), p.get("workflow", "release.yml"))
+        print(p["project"], p.get("tagPrefix", "v"), p.get("workflow", "release.yml"), p.get("internalName", p["project"]))
         break
 else:
     sys.exit(f"{sys.argv[2]} is not listed in plugins.json")
@@ -109,4 +109,31 @@ done
 
 gh run watch "$RUN_ID" -R "$GH_REPO" --exit-status
 printf '\nRelease %s published: https://github.com/%s/releases/tag/%s\n' "$TAG" "$GH_REPO" "$TAG"
-printf 'repo.json updates via dispatch (or the 12h schedule if REPO_DISPATCH_TOKEN is not set).\n'
+
+MANIFEST_REPO="baanderson40/dalamud_plugins"
+NOTIFY="$(gh run view "$RUN_ID" -R "$GH_REPO" --json jobs \
+    -q '[.jobs[].steps[] | select(.name == "Notify plugin repository") | .conclusion] | first // "missing"')"
+case "$NOTIFY" in
+    success) printf 'Dispatch sent to %s.\n' "$MANIFEST_REPO" ;;
+    skipped) printf 'Warning: REPO_DISPATCH_TOKEN is not set in %s; repo.json updates on the 12h schedule.\n' "$GH_REPO"
+             exit 0 ;;
+    missing) printf 'Warning: workflow has no "Notify plugin repository" step; repo.json updates on the 12h schedule.\n'
+             exit 0 ;;
+    *)       fail "dispatch step finished with '$NOTIFY'; check the token's access to $MANIFEST_REPO" ;;
+esac
+
+# repo.json is read through the API: raw.githubusercontent.com caches for several minutes.
+printf 'Waiting for repo.json to list %s %s' "$INTERNAL_NAME" "$VERSION"
+for _ in $(seq 1 24); do
+    LISTED="$(gh api "repos/$MANIFEST_REPO/contents/repo.json" -H 'Accept: application/vnd.github.raw' 2>/dev/null | \
+        python3 -c 'import json,sys; n=sys.argv[1]; print(next((e.get("AssemblyVersion","") for e in json.load(sys.stdin) if e.get("InternalName")==n), ""))' \
+        "$INTERNAL_NAME" 2>/dev/null || true)"
+    if [[ "$LISTED" == "$VERSION" ]]; then
+        printf '\nrepo.json lists %s %s.\n' "$INTERNAL_NAME" "$VERSION"
+        exit 0
+    fi
+    printf '.'
+    sleep 10
+done
+printf '\nWarning: repo.json still lists %s %s after 4 minutes. Check https://github.com/%s/actions\n' \
+    "$INTERNAL_NAME" "${LISTED:-(none)}" "$MANIFEST_REPO"
