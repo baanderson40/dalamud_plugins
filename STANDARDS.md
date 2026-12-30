@@ -137,7 +137,7 @@ Then update any `master` references: raw `IconUrl`s, README links, workflow bran
 
 ## Gaps per repository
 
-Status: ✅ meets standard · ⚠️ partial · ❌ missing. The table is the initial audit; the checklists below track progress. Waitingway and PlotWatch are fully done.
+Status: ✅ meets standard · ⚠️ partial · ❌ missing. The table is the initial audit; the checklists below track progress. Waitingway, PlotWatch and Aetherial Eviction are fully done.
 
 | | Aetherial Eviction | GatherBuddyEvolved | PlotWatch | Retainer Repricer | Tradesies | Waitingway |
 |---|---|---|---|---|---|---|
@@ -157,18 +157,19 @@ Status: ✅ meets standard · ⚠️ partial · ❌ missing. The table is the in
 | GitHub releases | none | none (gh default repo points upstream) | none | none (old releases deleted) | none | none |
 | Other | – | `.vscode/settings.json`, `*.DotSettings.user` tracked | – | `bin/release.sh`, `bin/post-release.sh` obsolete | – | – |
 
-### Aetherial Eviction (`baanderson40/Aetherial-Eviction`)
+### Aetherial Eviction (`baanderson40/Aetherial-Eviction`) ✅ released v0.1.0.0
 
-- [ ] Commit the 3 uncommitted files (`AutoLoginService.cs`, `ConfigWindow.cs`, `Plugin.cs`) as the startup auto-login feature, before any standardization changes. Build first.
-- [ ] Rename the default branch `master` to `main` (see [Default branch](#default-branch)).
-- [ ] Move `AetherialEviction/AetherialEviction.slnx` to the repo root and fix its project path. Keep its x64 platform; check `dotnet build AetherialEviction.slnx -c Release -p:Platform=x64`.
-- [ ] csproj: apply the baseline. Set `<Version>0.1.0.0</Version>` and `net10.0-windows` (check that `windows7.0` isn't needed for the P/Invoke). Add `AppendTargetFrameworkToOutputPath=false`, `Authors` and the icon content. Keep `AllowUnsafeBlocks` and ECommons.
-- [ ] Manifest: add `InternalName` and `IconUrl` (branch `main`).
-- [ ] Add `images/icon.png`. **Owner supplies.**
-- [ ] Add `README.md` from the template. Commands, background-render bypasses, auto-login option.
-- [ ] Add `.editorconfig`. Replace `.gitignore` with the template.
-- [ ] Add `release.yml` (`PROJECT=AetherialEviction`, `ASSEMBLY=AetherialEviction`, `TEST_COMMAND=""`) and `build.yml`.
-- [ ] AGENTS.md: update the build paths after the slnx move ("No CI workflow exists" will no longer be true). Add the release section.
+- [x] Commit the 3 uncommitted files (`AutoLoginService.cs`, `ConfigWindow.cs`, `Plugin.cs`) as the startup auto-login feature, before any standardization changes. Build first.
+- [x] Rename the default branch `master` to `main` (see [Default branch](#default-branch)).
+- [x] Move `AetherialEviction/AetherialEviction.slnx` to the repo root and fix its project path. Keep its x64 platform; check `dotnet build AetherialEviction.slnx -c Release -p:Platform=x64`.
+- [x] csproj: apply the baseline. Set `<Version>0.1.0.0</Version>` and `net10.0-windows` (check that `windows7.0` isn't needed for the P/Invoke). Add `AppendTargetFrameworkToOutputPath=false`, `Authors` and the icon content. Keep `AllowUnsafeBlocks` and ECommons.
+- [x] Manifest: add `InternalName` and `IconUrl` (branch `main`).
+- [x] Add `images/icon.png`. **Owner supplies.**
+- [x] Add `README.md` from the template. Commands, background-render bypasses, auto-login option.
+- [x] Add `.editorconfig`. Replace `.gitignore` with the template.
+- [x] Add `release.yml` (`PROJECT=AetherialEviction`, `ASSEMBLY=AetherialEviction`, `TEST_COMMAND=""`) and `build.yml`.
+- [x] AGENTS.md: update the build paths after the slnx move ("No CI workflow exists" will no longer be true). Add the release section.
+- [x] Released `v0.1.0.0`; listed in `repo.json`; dispatch confirmed.
 
 ### GatherBuddyEvolved (`baanderson40/GatherBuddyEvolved`, fork of GatherBuddyReborn)
 
@@ -250,9 +251,9 @@ Status: ✅ meets standard · ⚠️ partial · ❌ missing. The table is the in
 | # | Decision | Repo | Status |
 |---|---|---|---|
 | 1 | Uncommitted auto-login work | Aetherial Eviction | ✅ Commit it |
-| 2 | Icons | AE, PlotWatch, Waitingway | ⏳ Owner supplies `images/icon.png` (Waitingway, PlotWatch done); agents wire up csproj and `IconUrl` |
+| 2 | Icons | AE, PlotWatch, Waitingway | ✅ Owner supplies `images/icon.png` (all three done); agents wire up csproj and `IconUrl` |
 | 3 | dev/testing branch flow | Retainer Repricer | ✅ Drop it; release from `main` |
 | 4 | Root `manifest.json` | GatherBuddyEvolved | ⏳ Owner reviewing; agent leaves it and reports its usages |
 | 5 | Tradesies license | Tradesies | ✅ AGPL-3.0-or-later, same as the other repos |
-| 6 | Default branch name | AE, Repricer, `dalamud_plugins` | ✅ Rename `master` to `main` everywhere (`dalamud_plugins` done) |
+| 6 | Default branch name | AE, Repricer, `dalamud_plugins` | ✅ Rename `master` to `main` everywhere (`dalamud_plugins`, AE done) |
 | 7 | `REPO_DISPATCH_TOKEN` PAT | all | ✅ Set in all six repos; confirmed working by the Waitingway release |
