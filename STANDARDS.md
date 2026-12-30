@@ -176,13 +176,6 @@ Create or renew (yearly):
    done
    ```
 
-   PowerShell:
-   ```powershell
-   foreach ($r in (Get-Content plugins.json | ConvertFrom-Json).plugins.repo) {
-       gh secret set REPO_DISPATCH_TOKEN -R $r
-   }
-   ```
-
 6. Check: `gh secret list -R <owner/repo>` shows `REPO_DISPATCH_TOKEN`.
 
 Until it's renewed, releases still publish and `repo.json` updates on the 12h schedule.
