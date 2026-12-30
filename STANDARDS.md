@@ -100,6 +100,7 @@ When the token expires, repeat steps 1–6. Until then, dispatch steps skip with
 - Copy `images/icon.png` to the output so dev builds show the icon.
 - Don't put manifest metadata (Name, Author, Punchline, Tags) in the csproj. Put it in `<Project>.json`.
 - `packages.lock.json` is committed. CI restores with `--locked-mode`.
+- **Forks:** a fork may waive csproj baseline items that would add differences from upstream and make upstream merges harder. Only the owner can grant a waiver. Record each one, with its reason, in that repo's checklist under **Waivers**, so later agents don't flag it again.
 
 ### Manifest ([`templates/Plugin.json`](templates/Plugin.json))
 
@@ -182,6 +183,15 @@ Status: ✅ meets standard · ⚠️ partial · ❌ missing. The table is the in
 - [ ] Add `.gitattributes` (check line-ending churn against upstream before adopting `eol=lf`; skip if it would rewrite upstream files).
 - [ ] README: add an Installation section with the custom repo URL. Keep the Apache-2.0 license.
 - [ ] AGENTS.md: add the release section, with `publish.yaml` instead of `release.yml`.
+
+**csproj baseline (owner decisions):**
+
+- [x] `Nullable`: met. `Dalamud.NET.Sdk` 15.0.0 enables it in its `Sdk.props`, and GBE inherits it. No csproj change needed.
+
+**Waivers** (granted by the owner; don't flag again):
+
+- `ImplicitUsings` stays off. All source files already list their usings, so turning it on gains nothing, could cause name clashes with GBE types, and adds a difference from upstream. New files must include their own `using` lines (e.g. `using System.Linq;`).
+- Target framework stays `net10.0-windows10.0.26100.0`, from commit `5c58516b`, to match upstream. Switching to `net10.0-windows` would be cosmetic.
 
 ### PlotWatch (`baanderson40/PlotWatch`) ✅ released v0.1.0.0
 
