@@ -138,7 +138,7 @@ Then update any `master` references: raw `IconUrl`s, README links, workflow bran
 
 ## Gaps per repository
 
-Status: ✅ meets standard · ⚠️ partial · ❌ missing. The table is the initial audit; the checklists below track progress. All six are released. GatherBuddyEvolved has one open item (root `manifest.json`).
+Status: ✅ meets standard · ⚠️ partial · ❌ missing. The table is the initial audit; the checklists below track progress. All six are released and fully done.
 
 | | Aetherial Eviction | GatherBuddyEvolved | PlotWatch | Retainer Repricer | Tradesies | Waitingway |
 |---|---|---|---|---|---|---|
@@ -178,7 +178,7 @@ Status: ✅ meets standard · ⚠️ partial · ❌ missing. The table is the in
 - [x] `publish.yaml`: change the trigger from `'*.*.*.*'` to `'v*.*.*.*'`. Upstream sync brings tags like `7.5.8.37` into the local repo, and any `git push --tags` would currently publish them. Strip the `v` when deriving the version.
 - [x] `publish.yaml`: add the tag-on-default-branch check, the csproj `<Version>` check, and the "Notify plugin repository" dispatch step from the template. Keep the Raphael/Rust steps and the `GatherBuddyEvolved.zip` asset name (configured in `plugins.json`).
 - [x] csproj: make `<Version>` the release version source (currently `7.5.0.0`; CI overrides it from the tag). Bump before each release.
-- [ ] Root `manifest.json` duplicates `GatherBuddy/GatherBuddyEvolved.json` and is out of date ("requires vnavmesh"). **Owner decision pending.** A deletion of `manifest.json` and its `GatherBuddy.sln` Solution Items entry is staged locally but not committed (seen 2026-12-30); commit it only once the owner confirms. Report anything that reads it (workflows, scripts, docs, the upstream sync) so the owner can decide.
+- [x] Root `manifest.json` duplicated `GatherBuddy/GatherBuddyEvolved.json` and was out of date. Removed, along with its `GatherBuddy.sln` Solution Items entry, in `7ac63c25`.
 - [x] Untrack `GatherBuddy.sln.DotSettings.user` and `.vscode/settings.json`, and add them to `.gitignore`.
 - [x] Add `.gitattributes` (check line-ending churn against upstream before adopting `eol=lf`; skip if it would rewrite upstream files).
 - [x] README: add an Installation section with the custom repo URL. Keep the Apache-2.0 license.
@@ -268,7 +268,7 @@ Status: ✅ meets standard · ⚠️ partial · ❌ missing. The table is the in
 | 1 | Uncommitted auto-login work | Aetherial Eviction | ✅ Commit it |
 | 2 | Icons | AE, PlotWatch, Waitingway | ✅ Owner supplies `images/icon.png` (all three done); agents wire up csproj and `IconUrl` |
 | 3 | dev/testing branch flow | Retainer Repricer | ✅ Drop it; release from `main` (done) |
-| 4 | Root `manifest.json` | GatherBuddyEvolved | ⏳ Owner reviewing; agent leaves it and reports its usages |
+| 4 | Root `manifest.json` | GatherBuddyEvolved | ✅ Removed (`7ac63c25`) |
 | 5 | Tradesies license | Tradesies | ✅ AGPL-3.0-or-later, same as the other repos (done) |
 | 6 | Default branch name | AE, Repricer, `dalamud_plugins` | ✅ Rename `master` to `main` everywhere (all done) |
 | 7 | `REPO_DISPATCH_TOKEN` PAT | all | ✅ Set in all six repos; confirmed working by the Waitingway release |
