@@ -137,7 +137,7 @@ Then update any `master` references: raw `IconUrl`s, README links, workflow bran
 
 ## Gaps per repository
 
-Status: ✅ meets standard · ⚠️ partial · ❌ missing. The table is the initial audit; the checklists below track progress. Waitingway, PlotWatch, Aetherial Eviction and Tradesies are fully done.
+Status: ✅ meets standard · ⚠️ partial · ❌ missing. The table is the initial audit; the checklists below track progress. Waitingway, PlotWatch, Aetherial Eviction, Tradesies and Retainer Repricer are fully done.
 
 | | Aetherial Eviction | GatherBuddyEvolved | PlotWatch | Retainer Repricer | Tradesies | Waitingway |
 |---|---|---|---|---|---|---|
@@ -196,17 +196,19 @@ Status: ✅ meets standard · ⚠️ partial · ❌ missing. The table is the in
 - [x] Released `v0.1.0.0`; listed in `repo.json`; dispatch confirmed.
 - [x] Rename the workflow step `Dispatch skipped` to `Warn: dispatch token missing`.
 
-### Retainer Repricer (`baanderson40/Retainer-Repricer`)
+### Retainer Repricer (`baanderson40/Retainer-Repricer`) ✅ released v1.4.0.1
 
-- [ ] Rename the default branch `master` to `main` (see [Default branch](#default-branch)). Update the `IconUrl` in `RetainerRepricer.json` and any README image links from `master` to `main`.
-- [ ] Replace `.github/workflows/release.yml` with the template (`PROJECT=RetainerRepricer`, `ASSEMBLY=RetainerRepricer`). The current one zips all of `bin/Release/win-x64/*` instead of the packager zip and doesn't check the version.
-- [ ] Delete `bin/release.sh` and `bin/post-release.sh` (replaced by the central `scripts/release.sh` and `update-repo.yml`). Then remove the `!/bin/...` exceptions from `.gitignore` and use the template.
-- [ ] Drop the dev/testing branch flow. First check that `dev` and `testing` have no commits missing from the default branch (`git log main..origin/dev`, `git log main..origin/testing`). If they do, report them and don't delete anything. Otherwise delete both branches locally and on GitHub. Remove dev/testing mentions from README, AGENTS.md, issue templates and workflow triggers.
-- [ ] csproj: `net10.0-windows` (check that `windows7.0` isn't required), add `AppendTargetFrameworkToOutputPath=false`, `Authors` and the baseline props. Keep the AutoRetainerAPI submodule reference.
-- [ ] Manifest: add `InternalName` (`RetainerRepricer`).
-- [ ] README: Installation section with the custom repo URL.
-- [ ] AGENTS.md: replace the old release-script instructions with the release section.
-- [ ] Next release must be higher than `1.4.0.0`. That version was previously published; its release was deleted, and the 178 historical downloads are kept via `downloadCountOffset`.
+- [x] Rename the default branch `master` to `main` (see [Default branch](#default-branch)). Update the `IconUrl` in `RetainerRepricer.json` and any README image links from `master` to `main`.
+- [x] Replace `.github/workflows/release.yml` with the template (`PROJECT=RetainerRepricer`, `ASSEMBLY=RetainerRepricer`). The current one zips all of `bin/Release/win-x64/*` instead of the packager zip and doesn't check the version.
+- [x] Delete `bin/release.sh` and `bin/post-release.sh` (replaced by the central `scripts/release.sh` and `update-repo.yml`). Then remove the `!/bin/...` exceptions from `.gitignore` and use the template.
+- [x] Drop the dev/testing branch flow. First check that `dev` and `testing` have no commits missing from the default branch (`git log main..origin/dev`, `git log main..origin/testing`). If they do, report them and don't delete anything. Otherwise delete both branches locally and on GitHub. Remove dev/testing mentions from README, AGENTS.md, issue templates and workflow triggers.
+- [x] csproj: `net10.0-windows` (check that `windows7.0` isn't required), add `AppendTargetFrameworkToOutputPath=false`, `Authors` and the baseline props. Keep the AutoRetainerAPI submodule reference.
+- [x] Manifest: add `InternalName` (`RetainerRepricer`).
+- [x] README: Installation section with the custom repo URL.
+- [x] AGENTS.md: replace the old release-script instructions with the release section.
+- [x] Next release must be higher than `1.4.0.0`. That version was previously published; its release was deleted, and the 178 historical downloads are kept via `downloadCountOffset`.
+- [x] Released `v1.4.0.1`; listed in `repo.json` with 178 historical downloads; dispatch confirmed.
+- [ ] Optional: delete the ignored local leftovers `bin/latest-tag-downloads.sh`, `bin/release-prompt.txt` and the `bin/` folder (never tracked).
 
 ### Tradesies (`baanderson40/Tradesies`) ✅ released v0.1.0.0
 
@@ -253,8 +255,8 @@ Status: ✅ meets standard · ⚠️ partial · ❌ missing. The table is the in
 |---|---|---|---|
 | 1 | Uncommitted auto-login work | Aetherial Eviction | ✅ Commit it |
 | 2 | Icons | AE, PlotWatch, Waitingway | ✅ Owner supplies `images/icon.png` (all three done); agents wire up csproj and `IconUrl` |
-| 3 | dev/testing branch flow | Retainer Repricer | ✅ Drop it; release from `main` |
+| 3 | dev/testing branch flow | Retainer Repricer | ✅ Drop it; release from `main` (done) |
 | 4 | Root `manifest.json` | GatherBuddyEvolved | ⏳ Owner reviewing; agent leaves it and reports its usages |
 | 5 | Tradesies license | Tradesies | ✅ AGPL-3.0-or-later, same as the other repos (done) |
-| 6 | Default branch name | AE, Repricer, `dalamud_plugins` | ✅ Rename `master` to `main` everywhere (`dalamud_plugins`, AE done) |
+| 6 | Default branch name | AE, Repricer, `dalamud_plugins` | ✅ Rename `master` to `main` everywhere (all done) |
 | 7 | `REPO_DISPATCH_TOKEN` PAT | all | ✅ Set in all six repos; confirmed working by the Waitingway release |
