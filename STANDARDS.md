@@ -207,9 +207,9 @@ Status: ✅ meets standard · ⚠️ partial · ❌ missing.
 
 ### dalamud_plugins (this repo)
 
-- [ ] Rename the default branch `master` to `main`. The `repo.json` URL, README and `update-repo.yml` already use `main`.
-- [ ] Commit and push the release tooling (`plugins.json`, `scripts/`, `templates/`, `.github/workflows/update-repo.yml`, `repo.json`, README, this file).
-- [ ] Run `update-repo.yml` manually once to confirm it works. It writes `[]` until the first plugin release.
+- [x] Rename the default branch `master` to `main`. The `repo.json` URL, README and `update-repo.yml` already use `main`.
+- [x] Commit and push the release tooling (`plugins.json`, `scripts/`, `templates/`, `.github/workflows/update-repo.yml`, `repo.json`, README, this file).
+- [x] Run `update-repo.yml` manually once to confirm it works. It writes `[]` until the first plugin release.
 
 ## Done criteria (per repo)
 
@@ -228,5 +228,5 @@ Status: ✅ meets standard · ⚠️ partial · ❌ missing.
 | 3 | dev/testing branch flow | Retainer Repricer | ✅ Drop it; release from `main` |
 | 4 | Root `manifest.json` | GatherBuddyEvolved | ⏳ Owner reviewing; agent leaves it and reports its usages |
 | 5 | Tradesies license | Tradesies | ✅ AGPL-3.0-or-later, same as the other repos |
-| 6 | Default branch name | AE, Repricer, `dalamud_plugins` | ✅ Rename `master` to `main` everywhere |
+| 6 | Default branch name | AE, Repricer, `dalamud_plugins` | ✅ Rename `master` to `main` everywhere (`dalamud_plugins` done) |
 | 7 | `REPO_DISPATCH_TOKEN` PAT | all | ⏳ Owner creates it; see [Dispatch token setup](#dispatch-token-setup) |
