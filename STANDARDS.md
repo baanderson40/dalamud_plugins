@@ -193,7 +193,7 @@ Status: ✅ meets standard · ⚠️ partial · ❌ missing. The table is the in
 - [x] Add `release.yml` (`PROJECT=PlotWatch`, `ASSEMBLY=PlotWatch`, `TEST_COMMAND` for `PlotWatch.Tests`) and `build.yml`.
 - [x] AGENTS.md: add the release section.
 - [x] Released `v0.1.0.0`; listed in `repo.json`; dispatch confirmed.
-- [ ] Optional: rename the workflow step `Dispatch skipped` to `Warn: dispatch token missing` (cosmetic).
+- [x] Rename the workflow step `Dispatch skipped` to `Warn: dispatch token missing`.
 
 ### Retainer Repricer (`baanderson40/Retainer-Repricer`)
 
@@ -228,7 +228,7 @@ Status: ✅ meets standard · ⚠️ partial · ❌ missing. The table is the in
 - [x] AGENTS.md: add the release section.
 - [x] Add `Debug|x64` / `Release|x64` solution platforms to `Waitingway.sln` (`5b895a7`).
 - [x] Released `v0.1.0.0`; listed in `repo.json`; dispatch confirmed.
-- [ ] Optional: rename the workflow step `Dispatch skipped` to `Warn: dispatch token missing` (cosmetic).
+- [x] Rename the workflow step `Dispatch skipped` to `Warn: dispatch token missing`.
 
 ### dalamud_plugins (this repo)
 
