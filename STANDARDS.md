@@ -137,7 +137,7 @@ Then update any `master` references: raw `IconUrl`s, README links, workflow bran
 
 ## Gaps per repository
 
-Status: ✅ meets standard · ⚠️ partial · ❌ missing. The table is the initial audit; the checklists below track progress. Waitingway, PlotWatch and Aetherial Eviction are fully done.
+Status: ✅ meets standard · ⚠️ partial · ❌ missing. The table is the initial audit; the checklists below track progress. Waitingway, PlotWatch, Aetherial Eviction and Tradesies are fully done.
 
 | | Aetherial Eviction | GatherBuddyEvolved | PlotWatch | Retainer Repricer | Tradesies | Waitingway |
 |---|---|---|---|---|---|---|
@@ -208,15 +208,16 @@ Status: ✅ meets standard · ⚠️ partial · ❌ missing. The table is the in
 - [ ] AGENTS.md: replace the old release-script instructions with the release section.
 - [ ] Next release must be higher than `1.4.0.0`. That version was previously published; its release was deleted, and the 178 historical downloads are kept via `downloadCountOffset`.
 
-### Tradesies (`baanderson40/Tradesies`)
+### Tradesies (`baanderson40/Tradesies`) ✅ released v0.1.0.0
 
-- [ ] Restructure: move the plugin into `Tradesies/` (`Tradesies/Tradesies.csproj`, sources, `Tradesies.json`, `packages.lock.json`). Keep `Tradesies.Tests/`, `docs/` and `images/` at the root. Add `Tradesies.sln` with x64 solution platforms (see [Solution](#solution)). Drop the `Compile Remove="Tradesies.Tests\**"` workaround.
-- [ ] csproj: apply the baseline (`<Version>0.1.0.0</Version>`, icon `..\images\icon.png`).
-- [ ] Manifest: Author `baanderson40`. Add `ApplicableVersion`, `RepoUrl`, `IconUrl` (branch `main`), `AcceptsFeedback` and `FeedbackMessage`.
-- [ ] Add `LICENSE.md`: copy `templates/LICENSE.md` (AGPL-3.0-or-later, same as the other repos). Set `PackageLicenseExpression` to `AGPL-3.0-or-later` in the csproj.
-- [ ] Rewrite `README.md` from the template. Remove the reference to `~/.opencode/plan/trade-plugin.md`. Keep the requirements (MappingTheRealm, Lifestream, AutoRetainer) and the `navprobe` command.
-- [ ] Add `AGENTS.md` (build, architecture, release section), `.editorconfig` and `.gitattributes`, and align `.gitignore`.
-- [ ] Add `release.yml` (`PROJECT=Tradesies`, `ASSEMBLY=Tradesies`, `TEST_COMMAND` for `Tradesies.Tests`) and `build.yml`.
+- [x] Restructure: move the plugin into `Tradesies/` (`Tradesies/Tradesies.csproj`, sources, `Tradesies.json`, `packages.lock.json`). Keep `Tradesies.Tests/`, `docs/` and `images/` at the root. Add `Tradesies.sln` with x64 solution platforms (see [Solution](#solution)). Drop the `Compile Remove="Tradesies.Tests\**"` workaround.
+- [x] csproj: apply the baseline (`<Version>0.1.0.0</Version>`, icon `..\images\icon.png`).
+- [x] Manifest: Author `baanderson40`. Add `ApplicableVersion`, `RepoUrl`, `IconUrl` (branch `main`), `AcceptsFeedback` and `FeedbackMessage`.
+- [x] Add `LICENSE.md`: copy `templates/LICENSE.md` (AGPL-3.0-or-later, same as the other repos). Set `PackageLicenseExpression` to `AGPL-3.0-or-later` in the csproj.
+- [x] Rewrite `README.md` from the template. Remove the reference to `~/.opencode/plan/trade-plugin.md`. Keep the requirements (MappingTheRealm, Lifestream, AutoRetainer) and the `navprobe` command.
+- [x] Add `AGENTS.md` (build, architecture, release section), `.editorconfig` and `.gitattributes`, and align `.gitignore`.
+- [x] Add `release.yml` (`PROJECT=Tradesies`, `ASSEMBLY=Tradesies`, `TEST_COMMAND` for `Tradesies.Tests`) and `build.yml`.
+- [x] Released `v0.1.0.0`; listed in `repo.json`; dispatch confirmed.
 
 ### Waitingway (`baanderson40/Waitingway`) ✅ released v0.1.0.0
 
@@ -254,6 +255,6 @@ Status: ✅ meets standard · ⚠️ partial · ❌ missing. The table is the in
 | 2 | Icons | AE, PlotWatch, Waitingway | ✅ Owner supplies `images/icon.png` (all three done); agents wire up csproj and `IconUrl` |
 | 3 | dev/testing branch flow | Retainer Repricer | ✅ Drop it; release from `main` |
 | 4 | Root `manifest.json` | GatherBuddyEvolved | ⏳ Owner reviewing; agent leaves it and reports its usages |
-| 5 | Tradesies license | Tradesies | ✅ AGPL-3.0-or-later, same as the other repos |
+| 5 | Tradesies license | Tradesies | ✅ AGPL-3.0-or-later, same as the other repos (done) |
 | 6 | Default branch name | AE, Repricer, `dalamud_plugins` | ✅ Rename `master` to `main` everywhere (`dalamud_plugins`, AE done) |
 | 7 | `REPO_DISPATCH_TOKEN` PAT | all | ✅ Set in all six repos; confirmed working by the Waitingway release |
