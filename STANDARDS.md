@@ -61,7 +61,7 @@ When the token expires, repeat steps 1–6. Until then, dispatch steps skip with
 ├─ .editorconfig                   templates/.editorconfig
 ├─ .gitattributes                  templates/.gitattributes
 ├─ .gitignore                      templates/.gitignore (append repo-specific entries)
-├─ <Project>.sln or .slnx          at repo root
+├─ <Project>.sln or .slnx          at repo root, with x64 platforms (see Solution)
 ├─ <Project>/<Project>.csproj      plugin project
 ├─ <Project>/<Project>.json        Dalamud manifest
 ├─ <Project>/packages.lock.json
@@ -71,6 +71,12 @@ When the token expires, repeat steps 1–6. Until then, dispatch steps skip with
 ├─ LICENSE.md                      templates/LICENSE.md (AGPL-3.0-or-later)
 └─ AGENTS.md                       include templates/AGENTS.release.md section
 ```
+
+### Solution
+
+- The solution file is at the repo root and includes the plugin project and any test projects.
+- It defines `Debug|x64` and `Release|x64` solution platforms. `Any CPU` is optional; x64-only solutions (GBE, Repricer) are fine. The plugin project maps to `x64` for every solution platform. Test projects that target plain `net10.0` map to `Any CPU`.
+- Both `dotnet build <sln> -c Release -p:Platform=x64` and `dotnet build <sln> -c Release` must succeed. Without an x64 solution platform, the first one fails with an invalid solution configuration error. See `Waitingway.sln` for a working example.
 
 ### csproj ([`templates/Plugin.csproj`](templates/Plugin.csproj))
 
@@ -117,7 +123,7 @@ Then update any `master` references: raw `IconUrl`s, README links, workflow bran
 
 ## Gaps per repository
 
-Status: ✅ meets standard · ⚠️ partial · ❌ missing.
+Status: ✅ meets standard · ⚠️ partial · ❌ missing. The table is the initial audit; the checklists below track progress. Waitingway is fully done.
 
 | | Aetherial Eviction | GatherBuddyEvolved | PlotWatch | Retainer Repricer | Tradesies | Waitingway |
 |---|---|---|---|---|---|---|
@@ -141,7 +147,7 @@ Status: ✅ meets standard · ⚠️ partial · ❌ missing.
 
 - [ ] Commit the 3 uncommitted files (`AutoLoginService.cs`, `ConfigWindow.cs`, `Plugin.cs`) as the startup auto-login feature, before any standardization changes. Build first.
 - [ ] Rename the default branch `master` to `main` (see [Default branch](#default-branch)).
-- [ ] Move `AetherialEviction/AetherialEviction.slnx` to the repo root and fix its project path.
+- [ ] Move `AetherialEviction/AetherialEviction.slnx` to the repo root and fix its project path. Keep its x64 platform; check `dotnet build AetherialEviction.slnx -c Release -p:Platform=x64`.
 - [ ] csproj: apply the baseline. Set `<Version>0.1.0.0</Version>` and `net10.0-windows` (check that `windows7.0` isn't needed for the P/Invoke). Add `AppendTargetFrameworkToOutputPath=false`, `Authors` and the icon content. Keep `AllowUnsafeBlocks` and ECommons.
 - [ ] Manifest: add `InternalName` and `IconUrl` (branch `main`).
 - [ ] Add `images/icon.png`. **Owner supplies.**
@@ -167,7 +173,7 @@ Status: ✅ meets standard · ⚠️ partial · ❌ missing.
 - [ ] Create `PlotWatch/PlotWatch.json` from the template. Move Name, Author, Punchline, Description and Tags out of the csproj. Set Author to `baanderson40`.
 - [ ] csproj: apply the baseline. Keep the BuildId metadata and message targets. Add the icon content.
 - [ ] Add `images/icon.png`. **Owner supplies.**
-- [ ] Add `PlotWatch.sln` at the root with `PlotWatch` and `PlotWatch.Tests`.
+- [ ] Add `PlotWatch.sln` at the root with `PlotWatch` and `PlotWatch.Tests`, with x64 solution platforms (see [Solution](#solution)).
 - [ ] Replace `PlotWatch-Plan.md` with `README.md` from the template. Move the plan to `docs/` or delete it if it isn't meant to be public.
 - [ ] Add `.editorconfig` and `.gitattributes`, and align `.gitignore`.
 - [ ] Add `release.yml` (`PROJECT=PlotWatch`, `ASSEMBLY=PlotWatch`, `TEST_COMMAND` for `PlotWatch.Tests`) and `build.yml`.
@@ -187,7 +193,7 @@ Status: ✅ meets standard · ⚠️ partial · ❌ missing.
 
 ### Tradesies (`baanderson40/Tradesies`)
 
-- [ ] Restructure: move the plugin into `Tradesies/` (`Tradesies/Tradesies.csproj`, sources, `Tradesies.json`, `packages.lock.json`). Keep `Tradesies.Tests/`, `docs/` and `images/` at the root. Add `Tradesies.sln`. Drop the `Compile Remove="Tradesies.Tests\**"` workaround.
+- [ ] Restructure: move the plugin into `Tradesies/` (`Tradesies/Tradesies.csproj`, sources, `Tradesies.json`, `packages.lock.json`). Keep `Tradesies.Tests/`, `docs/` and `images/` at the root. Add `Tradesies.sln` with x64 solution platforms (see [Solution](#solution)). Drop the `Compile Remove="Tradesies.Tests\**"` workaround.
 - [ ] csproj: apply the baseline (`<Version>0.1.0.0</Version>`, icon `..\images\icon.png`).
 - [ ] Manifest: Author `baanderson40`. Add `ApplicableVersion`, `RepoUrl`, `IconUrl` (branch `main`), `AcceptsFeedback` and `FeedbackMessage`.
 - [ ] Add `LICENSE.md`: copy `templates/LICENSE.md` (AGPL-3.0-or-later, same as the other repos). Set `PackageLicenseExpression` to `AGPL-3.0-or-later` in the csproj.
@@ -195,15 +201,17 @@ Status: ✅ meets standard · ⚠️ partial · ❌ missing.
 - [ ] Add `AGENTS.md` (build, architecture, release section), `.editorconfig` and `.gitattributes`, and align `.gitignore`.
 - [ ] Add `release.yml` (`PROJECT=Tradesies`, `ASSEMBLY=Tradesies`, `TEST_COMMAND` for `Tradesies.Tests`) and `build.yml`.
 
-### Waitingway (`baanderson40/Waitingway`)
+### Waitingway (`baanderson40/Waitingway`) ✅ released v0.1.0.0
 
-- [ ] Manifest: add `InternalName`, `RepoUrl`, `IconUrl` (branch `main`), `AcceptsFeedback` and `FeedbackMessage`.
-- [ ] Add the csproj icon content and `IconUrl`. **The owner supplies `images/icon.png`**; don't create a placeholder.
-- [ ] csproj: add `PackageProjectUrl` and `PackageLicenseExpression`.
-- [ ] Expand `README.md` to the template structure (installation, commands, AutoRetainer requirement).
-- [ ] Add `.editorconfig` and `.gitattributes`, and align `.gitignore`.
-- [ ] Add `release.yml` (`PROJECT=Waitingway`, `ASSEMBLY=Waitingway`, `TEST_COMMAND="dotnet run --project Waitingway.Tests/Waitingway.Tests.csproj -c Release"`) and `build.yml`.
-- [ ] AGENTS.md: add the release section.
+- [x] Manifest: add `InternalName`, `RepoUrl`, `IconUrl` (branch `main`), `AcceptsFeedback` and `FeedbackMessage`.
+- [x] Add the csproj icon content and `IconUrl`. **The owner supplies `images/icon.png`**; don't create a placeholder.
+- [x] csproj: add `PackageProjectUrl` and `PackageLicenseExpression`.
+- [x] Expand `README.md` to the template structure (installation, commands, AutoRetainer requirement).
+- [x] Add `.editorconfig` and `.gitattributes`, and align `.gitignore`.
+- [x] Add `release.yml` (`PROJECT=Waitingway`, `ASSEMBLY=Waitingway`, `TEST_COMMAND="dotnet run --project Waitingway.Tests/Waitingway.Tests.csproj -c Release"`) and `build.yml`.
+- [x] AGENTS.md: add the release section.
+- [x] Add `Debug|x64` / `Release|x64` solution platforms to `Waitingway.sln` (`5b895a7`).
+- [x] Released `v0.1.0.0`; listed in `repo.json`; dispatch confirmed.
 
 ### dalamud_plugins (this repo)
 
@@ -214,19 +222,20 @@ Status: ✅ meets standard · ⚠️ partial · ❌ missing.
 ## Done criteria (per repo)
 
 1. All checklist items are done or explicitly waived by the owner.
-2. A local Release x64 build produces `<Project>/bin/.../<Assembly>/latest.zip` containing `<Assembly>.dll` and `<Assembly>.json`, and that json has every required manifest field.
-3. Tests pass, if there are any.
-4. `scripts/release.sh <repo-dir> <version> --dry-run` passes from this repo.
-5. `REPO_DISPATCH_TOKEN` secret is set.
+2. `dotnet build <sln> -c Release -p:Platform=x64` succeeds.
+3. A local Release x64 build produces `<Project>/bin/.../<Assembly>/latest.zip` containing `<Assembly>.dll` and `<Assembly>.json`, and that json has every required manifest field.
+4. Tests pass, if there are any.
+5. `scripts/release.sh <repo-dir> <version> --dry-run` passes from this repo.
+6. `REPO_DISPATCH_TOKEN` secret is set (done for all six repos).
 
 ## Owner decisions
 
 | # | Decision | Repo | Status |
 |---|---|---|---|
 | 1 | Uncommitted auto-login work | Aetherial Eviction | ✅ Commit it |
-| 2 | Icons | AE, PlotWatch, Waitingway | ⏳ Owner supplies `images/icon.png`; agents wire up csproj and `IconUrl` |
+| 2 | Icons | AE, PlotWatch, Waitingway | ⏳ Owner supplies `images/icon.png` (Waitingway done); agents wire up csproj and `IconUrl` |
 | 3 | dev/testing branch flow | Retainer Repricer | ✅ Drop it; release from `main` |
 | 4 | Root `manifest.json` | GatherBuddyEvolved | ⏳ Owner reviewing; agent leaves it and reports its usages |
 | 5 | Tradesies license | Tradesies | ✅ AGPL-3.0-or-later, same as the other repos |
 | 6 | Default branch name | AE, Repricer, `dalamud_plugins` | ✅ Rename `master` to `main` everywhere (`dalamud_plugins` done) |
-| 7 | `REPO_DISPATCH_TOKEN` PAT | all | ⏳ Owner creates it; see [Dispatch token setup](#dispatch-token-setup) |
+| 7 | `REPO_DISPATCH_TOKEN` PAT | all | ✅ Set in all six repos; confirmed working by the Waitingway release |
