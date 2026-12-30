@@ -27,7 +27,7 @@
     "DownloadLinkInstall": "https://github.com/baanderson40/Aetherial-Eviction/releases/download/v0.1.0.0/latest.zip",
     "DownloadLinkUpdate": "https://github.com/baanderson40/Aetherial-Eviction/releases/download/v0.1.0.0/latest.zip",
     "DownloadLinkTesting": "https://github.com/baanderson40/Aetherial-Eviction/releases/download/v0.1.0.0/latest.zip",
-    "DownloadCount": 0,
+    "DownloadCount": 2,
     "LastUpdate": 1798653834,
     "Changelog": "**Full Changelog**: https://github.com/baanderson40/Aetherial-Eviction/commits/v0.1.0.0"
   },
@@ -58,9 +58,41 @@
     "DownloadLinkInstall": "https://github.com/baanderson40/PlotWatch/releases/download/v0.1.0.0/latest.zip",
     "DownloadLinkUpdate": "https://github.com/baanderson40/PlotWatch/releases/download/v0.1.0.0/latest.zip",
     "DownloadLinkTesting": "https://github.com/baanderson40/PlotWatch/releases/download/v0.1.0.0/latest.zip",
-    "DownloadCount": 2,
+    "DownloadCount": 3,
     "LastUpdate": 1798651106,
     "Changelog": "**Full Changelog**: https://github.com/baanderson40/PlotWatch/commits/v0.1.0.0"
+  },
+  {
+    "Author": "baanderson40",
+    "Name": "Tradesies",
+    "InternalName": "Tradesies",
+    "AssemblyVersion": "0.1.0.0",
+    "Description": "A mule character collects items and gil from your alts, hands them out, or keeps each alt at a set amount, using two game clients on one PC. Requires AutoRetainer (character list), Lifestream (relogs and world travel) and MappingTheRealm (walking). Use /tradesies to open.",
+    "ApplicableVersion": "any",
+    "RepoUrl": "https://github.com/baanderson40/Tradesies",
+    "Tags": [
+      "trade",
+      "alts",
+      "gil",
+      "multibox"
+    ],
+    "DalamudApiLevel": 15,
+    "LoadRequiredState": 0,
+    "LoadSync": false,
+    "CanUnloadAsync": false,
+    "LoadPriority": 0,
+    "IconUrl": "https://raw.githubusercontent.com/baanderson40/Tradesies/main/images/icon.png",
+    "Punchline": "Trade items and gil between your characters.",
+    "AcceptsFeedback": true,
+    "FeedbackMessage": "Please report issues or suggestions via GitHub.",
+    "IsHide": false,
+    "IsTestingExclusive": false,
+    "DownloadLinkInstall": "https://github.com/baanderson40/Tradesies/releases/download/v0.1.0.0/latest.zip",
+    "DownloadLinkUpdate": "https://github.com/baanderson40/Tradesies/releases/download/v0.1.0.0/latest.zip",
+    "DownloadLinkTesting": "https://github.com/baanderson40/Tradesies/releases/download/v0.1.0.0/latest.zip",
+    "DownloadCount": 0,
+    "LastUpdate": 1798654839,
+    "Changelog": "**Full Changelog**: https://github.com/baanderson40/Tradesies/commits/v0.1.0.0"
   },
   {
     "Author": "baanderson40",
@@ -89,7 +121,7 @@
     "DownloadLinkInstall": "https://github.com/baanderson40/Waitingway/releases/download/v0.1.0.0/latest.zip",
     "DownloadLinkUpdate": "https://github.com/baanderson40/Waitingway/releases/download/v0.1.0.0/latest.zip",
     "DownloadLinkTesting": "https://github.com/baanderson40/Waitingway/releases/download/v0.1.0.0/latest.zip",
-    "DownloadCount": 3,
+    "DownloadCount": 4,
     "LastUpdate": 1798646146,
     "Changelog": "**Full Changelog**: https://github.com/baanderson40/Waitingway/commits/v0.1.0.0"
   }
