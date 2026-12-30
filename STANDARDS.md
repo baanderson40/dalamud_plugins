@@ -138,7 +138,7 @@ Then update any `master` references: raw `IconUrl`s, README links, workflow bran
 
 ## Gaps per repository
 
-Status: ✅ meets standard · ⚠️ partial · ❌ missing. The table is the initial audit; the checklists below track progress. Waitingway, PlotWatch, Aetherial Eviction, Tradesies and Retainer Repricer are fully done.
+Status: ✅ meets standard · ⚠️ partial · ❌ missing. The table is the initial audit; the checklists below track progress. All six are released. GatherBuddyEvolved has one open item (root `manifest.json`).
 
 | | Aetherial Eviction | GatherBuddyEvolved | PlotWatch | Retainer Repricer | Tradesies | Waitingway |
 |---|---|---|---|---|---|---|
@@ -172,17 +172,18 @@ Status: ✅ meets standard · ⚠️ partial · ❌ missing. The table is the in
 - [x] AGENTS.md: update the build paths after the slnx move ("No CI workflow exists" will no longer be true). Add the release section.
 - [x] Released `v0.1.0.0`; listed in `repo.json`; dispatch confirmed.
 
-### GatherBuddyEvolved (`baanderson40/GatherBuddyEvolved`, fork of GatherBuddyReborn)
+### GatherBuddyEvolved (`baanderson40/GatherBuddyEvolved`, fork of GatherBuddyReborn) ✅ released v7.5.0.0
 
-- [ ] Run `gh repo set-default baanderson40/GatherBuddyEvolved`. The current default is upstream, so `gh release`/`gh run` hit the wrong repo.
-- [ ] `publish.yaml`: change the trigger from `'*.*.*.*'` to `'v*.*.*.*'`. Upstream sync brings tags like `7.5.8.37` into the local repo, and any `git push --tags` would currently publish them. Strip the `v` when deriving the version.
-- [ ] `publish.yaml`: add the tag-on-default-branch check, the csproj `<Version>` check, and the "Notify plugin repository" dispatch step from the template. Keep the Raphael/Rust steps and the `GatherBuddyEvolved.zip` asset name (configured in `plugins.json`).
-- [ ] csproj: make `<Version>` the release version source (currently `7.5.0.0`; CI overrides it from the tag). Bump before each release.
-- [ ] Root `manifest.json` duplicates `GatherBuddy/GatherBuddyEvolved.json` and is out of date ("requires vnavmesh"). **The owner is reviewing it; leave it as is.** Report anything that reads it (workflows, scripts, docs, the upstream sync) so the owner can decide.
-- [ ] Untrack `GatherBuddy.sln.DotSettings.user` and `.vscode/settings.json`, and add them to `.gitignore`.
-- [ ] Add `.gitattributes` (check line-ending churn against upstream before adopting `eol=lf`; skip if it would rewrite upstream files).
-- [ ] README: add an Installation section with the custom repo URL. Keep the Apache-2.0 license.
-- [ ] AGENTS.md: add the release section, with `publish.yaml` instead of `release.yml`.
+- [x] Run `gh repo set-default baanderson40/GatherBuddyEvolved`. The current default is upstream, so `gh release`/`gh run` hit the wrong repo.
+- [x] `publish.yaml`: change the trigger from `'*.*.*.*'` to `'v*.*.*.*'`. Upstream sync brings tags like `7.5.8.37` into the local repo, and any `git push --tags` would currently publish them. Strip the `v` when deriving the version.
+- [x] `publish.yaml`: add the tag-on-default-branch check, the csproj `<Version>` check, and the "Notify plugin repository" dispatch step from the template. Keep the Raphael/Rust steps and the `GatherBuddyEvolved.zip` asset name (configured in `plugins.json`).
+- [x] csproj: make `<Version>` the release version source (currently `7.5.0.0`; CI overrides it from the tag). Bump before each release.
+- [ ] Root `manifest.json` duplicates `GatherBuddy/GatherBuddyEvolved.json` and is out of date ("requires vnavmesh"). **Owner decision pending.** A deletion of `manifest.json` and its `GatherBuddy.sln` Solution Items entry is staged locally but not committed (seen 2026-12-30); commit it only once the owner confirms. Report anything that reads it (workflows, scripts, docs, the upstream sync) so the owner can decide.
+- [x] Untrack `GatherBuddy.sln.DotSettings.user` and `.vscode/settings.json`, and add them to `.gitignore`.
+- [x] Add `.gitattributes` (check line-ending churn against upstream before adopting `eol=lf`; skip if it would rewrite upstream files).
+- [x] README: add an Installation section with the custom repo URL. Keep the Apache-2.0 license.
+- [x] ~~AGENTS.md: add the release section~~ Waived (see below).
+- [x] Released `v7.5.0.0` (asset `GatherBuddyEvolved.zip`); listed in `repo.json`; dispatch confirmed.
 
 **csproj baseline (owner decisions):**
 
@@ -191,6 +192,7 @@ Status: ✅ meets standard · ⚠️ partial · ❌ missing. The table is the in
 **Waivers** (granted by the owner; don't flag again):
 
 - `ImplicitUsings` stays off. All source files already list their usings, so turning it on gains nothing, could cause name clashes with GBE types, and adds a difference from upstream. New files must include their own `using` lines (e.g. `using System.Linq;`).
+- `AGENTS.md` stays local and ignored by git (`/AGENTS.md` in `.gitignore`) because it contains private details. Release instructions for agents come from this file instead.
 - Target framework stays `net10.0-windows10.0.26100.0`, from commit `5c58516b`, to match upstream. Switching to `net10.0-windows` would be cosmetic.
 
 ### PlotWatch (`baanderson40/PlotWatch`) ✅ released v0.1.0.0
