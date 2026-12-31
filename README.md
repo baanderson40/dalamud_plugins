@@ -125,6 +125,12 @@ Automates participation in active FATEs:
 - Coordinates movement and combat providers.
 - Configurable travel and combat settings through `/yafate`.
 
+## Support
+
+These plugins are independent and are not affiliated with any Discord server, including the servers hosting [this channel](https://discord.com/channels/1001823907193552978/1001831016773730314), [this channel](https://discord.com/channels/1064448004498653245/1246635621506617375), and [this channel](https://discord.com/channels/581875019861328007/585958820061249537).
+
+Please don’t ask questions about these plugins or request support on Discord. Use the relevant plugin’s GitHub Issues page instead.
+
 ## Maintainers
 
 - [STANDARDS.md](STANDARDS.md): release flow, repository standards, and troubleshooting.
