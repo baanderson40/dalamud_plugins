@@ -113,13 +113,31 @@ printf '\nRelease %s published: https://github.com/%s/releases/tag/%s\n' "$TAG" 
 MANIFEST_REPO="baanderson40/dalamud_plugins"
 NOTIFY="$(gh run view "$RUN_ID" -R "$GH_REPO" --json jobs \
     -q '[.jobs[].steps[] | select(.name == "Notify plugin repository") | .conclusion] | first // "missing"')"
+TOKEN_WARNING=""
+if [[ "$NOTIFY" == "success" ]]; then
+    # Without the token the notify step succeeds and leaves a warning annotation.
+    for JOB_ID in $(gh run view "$RUN_ID" -R "$GH_REPO" --json jobs -q '.jobs[].databaseId'); do
+        if gh api "repos/$GH_REPO/check-runs/$JOB_ID/annotations" -q '.[].message' 2>/dev/null | \
+            grep -q 'REPO_DISPATCH_TOKEN not set'; then
+            TOKEN_WARNING=1
+        fi
+    done
+fi
 case "$NOTIFY" in
-    success) printf 'Dispatch sent to %s.\n' "$MANIFEST_REPO" ;;
-    skipped) printf 'Warning: REPO_DISPATCH_TOKEN is not set in %s; repo.json updates on the 12h schedule.\n' "$GH_REPO"
-             exit 0 ;;
-    missing) printf 'Warning: workflow has no "Notify plugin repository" step; repo.json updates on the 12h schedule.\n'
-             exit 0 ;;
-    *)       fail "dispatch step finished with '$NOTIFY'; check the token's access to $MANIFEST_REPO" ;;
+    success)
+        if [[ -n "$TOKEN_WARNING" ]]; then
+            printf 'Warning: REPO_DISPATCH_TOKEN is not set in %s; repo.json updates on the 12h schedule.\n' "$GH_REPO"
+            exit 0
+        fi
+        printf 'Dispatch sent to %s.\n' "$MANIFEST_REPO" ;;
+    skipped)
+        # Older workflows skipped the notify step when the token was missing.
+        printf 'Warning: REPO_DISPATCH_TOKEN is not set in %s; repo.json updates on the 12h schedule.\n' "$GH_REPO"
+        exit 0 ;;
+    missing)
+        printf 'Warning: workflow has no "Notify plugin repository" step; repo.json updates on the 12h schedule.\n'
+        exit 0 ;;
+    *)  fail "dispatch step finished with '$NOTIFY'; check the token's access to $MANIFEST_REPO" ;;
 esac
 
 # repo.json is read through the API: raw.githubusercontent.com caches for several minutes.

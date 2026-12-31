@@ -69,7 +69,7 @@ Never tag or create releases by hand, and never push all tags (`git push --tags`
 
 ### Checking a release by hand
 
-- In the plugin's Release run, **Notify plugin repository** is ✅. **Warn: dispatch token missing** is *supposed* to be skipped; skipped means the token was present.
+- In the plugin's Release run, **Notify plugin repository** is ✅ and its log ends with `Dispatch sent to baanderson40/dalamud_plugins`. If the token is missing, the step still passes but the run shows a yellow annotation: `REPO_DISPATCH_TOKEN not set`.
 - This repo's Actions show an **Update repo.json** run with event `repository_dispatch`.
 - Read `repo.json` through the API; the raw URL is cached for a few minutes:
   ```bash
@@ -128,7 +128,7 @@ Copy files from [`templates/`](templates/) instead of linking to them, and keep 
 
 - Use the template `release.yml` and `build.yml`, setting only `PROJECT`, `ASSEMBLY` and `TEST_COMMAND`.
 - Release asset is `latest.zip` (DalamudPackager output). Tags are `v<version>`. No testing channel.
-- A repo that needs extra build steps may use a custom workflow (set `workflow` and `asset` in `plugins.json`). It must keep the template's behavior: trigger only on `v*.*.*.*` tags, reject tags not on `main`, check tag = csproj `<Version>`, check the package, and keep a step named exactly **Notify plugin repository** (`release.sh` looks for that name).
+- A repo that needs extra build steps may use a custom workflow (set `workflow` and `asset` in `plugins.json`). It must keep the template's behavior: trigger only on `v*.*.*.*` tags, reject tags not on `main`, check tag = csproj `<Version>`, check the package, and keep a step named exactly **Notify plugin repository** that never skips: it sends the dispatch, or, when the token is empty, emits `::warning::REPO_DISPATCH_TOKEN not set; ...` and succeeds. `release.sh` looks for that step name and warning text.
 
 ### README ([`templates/README.md`](templates/README.md))
 
@@ -207,7 +207,8 @@ Until it's renewed, releases still publish and `repo.json` updates on the 12h sc
 | Release run: `Expected one <Assembly>/latest.zip` | `ASSEMBLY` wrong, or DalamudPackager disabled | Set `ASSEMBLY` to the AssemblyName |
 | Release run: `Manifest is missing <field>` | Incomplete `<Project>.json` | Add the field |
 | `dotnet build <sln> -p:Platform=x64`: invalid solution configuration | No x64 solution platform | Add `Debug\|x64` and `Release\|x64` to the solution |
-| Notify step 401/403/404 | Token expired, wrong repo access, or missing Contents write | [Renew the token](#dispatch-token) |
+| Notify step fails: `Dispatch to ... failed` (401/403/404) | Token expired, wrong repo access, or missing Contents write | [Renew the token](#dispatch-token) |
+| Annotation `REPO_DISPATCH_TOKEN not set` | Secret missing in that plugin repo | Set it ([Dispatch token](#dispatch-token)) |
 | `repo.json` shows the old version | Raw URL cache, or update still running | Read it through the API; check this repo's Actions |
 | `release.sh` shows the wrong repo's runs | Fork clone with `gh` default set to upstream | `gh repo set-default <owner/fork>` |
 | Plugin missing from `repo.json` | No published release with the configured asset, or `enabled: false` | Check `asset` in `plugins.json` and the release assets |
