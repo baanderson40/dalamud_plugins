@@ -29,7 +29,7 @@ Fork of GatherBuddyReborn with extended gathering automation:
 
 - Finds gathering nodes and fish by item name; tracks uptimes and weather.
 - Gathers list items automatically when conditions are met.
-- Automated navigation through NavReborn, vnavmesh, or MappingTheRealm.
+- Automated navigation through NavReborn or MappingTheRealm.
 
 ### <img src="https://raw.githubusercontent.com/baanderson40/PlotWatch/main/images/icon.png" alt="" width="24" height="24" align="absmiddle"> [PlotWatch](https://github.com/baanderson40/PlotWatch)
 
