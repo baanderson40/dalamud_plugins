@@ -15,7 +15,7 @@
 
 Published in the custom repository above.
 
-### <img src="https://raw.githubusercontent.com/baanderson40/Aetherial-Eviction/main/images/icon.png" alt="" width="24" height="24"> [Aetherial Eviction](https://github.com/baanderson40/Aetherial-Eviction)
+### <img src="https://raw.githubusercontent.com/baanderson40/Aetherial-Eviction/main/images/icon.png" alt="" width="24" height="24" align="absmiddle"> [Aetherial Eviction](https://github.com/baanderson40/Aetherial-Eviction)
 
 Reduces resource pressure across multiple FFXIV clients:
 
@@ -23,7 +23,7 @@ Reduces resource pressure across multiple FFXIV clients:
 - Controls background rendering with combat and transition bypasses.
 - Saves window placement across monitors.
 
-### <img src="https://raw.githubusercontent.com/baanderson40/GatherBuddyEvolved/main/images/icon.png" alt="" width="24" height="24"> [Gather Buddy Evolved](https://github.com/baanderson40/GatherBuddyEvolved)
+### <img src="https://raw.githubusercontent.com/baanderson40/GatherBuddyEvolved/main/images/icon.png" alt="" width="24" height="24" align="absmiddle"> [Gather Buddy Evolved](https://github.com/baanderson40/GatherBuddyEvolved)
 
 Fork of GatherBuddyReborn with extended gathering automation:
 
@@ -31,7 +31,7 @@ Fork of GatherBuddyReborn with extended gathering automation:
 - Gathers list items automatically when conditions are met.
 - Automated navigation through NavReborn, vnavmesh, or MappingTheRealm.
 
-### <img src="https://raw.githubusercontent.com/baanderson40/PlotWatch/main/images/icon.png" alt="" width="24" height="24"> [PlotWatch](https://github.com/baanderson40/PlotWatch)
+### <img src="https://raw.githubusercontent.com/baanderson40/PlotWatch/main/images/icon.png" alt="" width="24" height="24" align="absmiddle"> [PlotWatch](https://github.com/baanderson40/PlotWatch)
 
 Tracks housing plots and lottery schedules:
 
@@ -39,7 +39,7 @@ Tracks housing plots and lottery schedules:
 - Watched-plot tracking and plot travel tools.
 - Lottery application and results countdowns with UTC or local-time display.
 
-### <img src="https://raw.githubusercontent.com/baanderson40/Retainer-Repricer/main/images/icon.png" alt="" width="24" height="24"> [Retainer Repricer](https://github.com/baanderson40/Retainer-Repricer)
+### <img src="https://raw.githubusercontent.com/baanderson40/Retainer-Repricer/main/images/icon.png" alt="" width="24" height="24" align="absmiddle"> [Retainer Repricer](https://github.com/baanderson40/Retainer-Repricer)
 
 Automates retainer marketboard management:
 
@@ -50,14 +50,14 @@ Automates retainer marketboard management:
 - Sell List management and inventory context-menu support.
 - In-game overlay, commands, and log viewer.
 
-### <img src="https://raw.githubusercontent.com/baanderson40/Tradesies/main/images/icon.png" alt="" width="24" height="24"> [Tradesies](https://github.com/baanderson40/Tradesies)
+### <img src="https://raw.githubusercontent.com/baanderson40/Tradesies/main/images/icon.png" alt="" width="24" height="24" align="absmiddle"> [Tradesies](https://github.com/baanderson40/Tradesies)
 
 Trades items and gil between your characters:
 
 - A mule character collects items and gil from alts, or hands them out.
 - Uses AutoRetainer for character discovery, Lifestream for relogging and travel, and MappingTheRealm for movement.
 
-### <img src="https://raw.githubusercontent.com/baanderson40/Waitingway/main/images/icon.png" alt="" width="24" height="24"> [Waitingway](https://github.com/baanderson40/Waitingway)
+### <img src="https://raw.githubusercontent.com/baanderson40/Waitingway/main/images/icon.png" alt="" width="24" height="24" align="absmiddle"> [Waitingway](https://github.com/baanderson40/Waitingway)
 
 Displays FFXIV timers in the server info bar:
 
