@@ -27,7 +27,7 @@
     "DownloadLinkInstall": "https://github.com/baanderson40/Aetherial-Eviction/releases/download/v0.1.1.0/latest.zip",
     "DownloadLinkUpdate": "https://github.com/baanderson40/Aetherial-Eviction/releases/download/v0.1.1.0/latest.zip",
     "DownloadLinkTesting": "https://github.com/baanderson40/Aetherial-Eviction/releases/download/v0.1.1.0/latest.zip",
-    "DownloadCount": 7,
+    "DownloadCount": 8,
     "LastUpdate": 1798683711,
     "Changelog": "**Full Changelog**: https://github.com/baanderson40/Aetherial-Eviction/compare/v0.1.0.0...v0.1.1.0"
   },
@@ -67,7 +67,7 @@
     "DownloadLinkInstall": "https://github.com/baanderson40/GatherBuddyEvolved/releases/download/v7.5.0.0/GatherBuddyEvolved.zip",
     "DownloadLinkUpdate": "https://github.com/baanderson40/GatherBuddyEvolved/releases/download/v7.5.0.0/GatherBuddyEvolved.zip",
     "DownloadLinkTesting": "https://github.com/baanderson40/GatherBuddyEvolved/releases/download/v7.5.0.0/GatherBuddyEvolved.zip",
-    "DownloadCount": 3,
+    "DownloadCount": 4,
     "LastUpdate": 1798657488,
     "Changelog": "**Full Changelog**: https://github.com/baanderson40/GatherBuddyEvolved/commits/v7.5.0.0"
   },
@@ -98,7 +98,7 @@
     "DownloadLinkInstall": "https://github.com/baanderson40/PlotWatch/releases/download/v0.1.1.0/latest.zip",
     "DownloadLinkUpdate": "https://github.com/baanderson40/PlotWatch/releases/download/v0.1.1.0/latest.zip",
     "DownloadLinkTesting": "https://github.com/baanderson40/PlotWatch/releases/download/v0.1.1.0/latest.zip",
-    "DownloadCount": 7,
+    "DownloadCount": 9,
     "LastUpdate": 1798687079,
     "Changelog": "**Full Changelog**: https://github.com/baanderson40/PlotWatch/compare/v0.1.0.0...v0.1.1.0"
   },
@@ -129,7 +129,7 @@
     "DownloadLinkInstall": "https://github.com/baanderson40/Retainer-Repricer/releases/download/v1.4.0.1/latest.zip",
     "DownloadLinkUpdate": "https://github.com/baanderson40/Retainer-Repricer/releases/download/v1.4.0.1/latest.zip",
     "DownloadLinkTesting": "https://github.com/baanderson40/Retainer-Repricer/releases/download/v1.4.0.1/latest.zip",
-    "DownloadCount": 187,
+    "DownloadCount": 188,
     "LastUpdate": 1798655876,
     "Changelog": "## What's Changed\n* Release 1.4.0.0 by @baanderson40 in https://github.com/baanderson40/Retainer-Repricer/pull/4\n* Fix release package path by @baanderson40 in https://github.com/baanderson40/Retainer-Repricer/pull/5\n\n## New Contributors\n* @baanderson40 made their first contribution in https://github.com/baanderson40/Retainer-Repricer/pull/4\n\n**Full Changelog**: https://github.com/baanderson40/Retainer-Repricer/commits/v1.4.0.1"
   },
@@ -161,7 +161,7 @@
     "DownloadLinkInstall": "https://github.com/baanderson40/Tradesies/releases/download/v0.1.0.0/latest.zip",
     "DownloadLinkUpdate": "https://github.com/baanderson40/Tradesies/releases/download/v0.1.0.0/latest.zip",
     "DownloadLinkTesting": "https://github.com/baanderson40/Tradesies/releases/download/v0.1.0.0/latest.zip",
-    "DownloadCount": 5,
+    "DownloadCount": 6,
     "LastUpdate": 1798654839,
     "Changelog": "**Full Changelog**: https://github.com/baanderson40/Tradesies/commits/v0.1.0.0"
   },
@@ -169,7 +169,7 @@
     "Author": "baanderson40",
     "Name": "Waitingway",
     "InternalName": "Waitingway",
-    "AssemblyVersion": "0.1.0.0",
+    "AssemblyVersion": "0.1.1.0",
     "Description": "Tracks useful FFXIV timers and displays them in the server info bar. Supports Ocean Fishing, optional AutoRetainer deployable and retainer data, and custom Local/Eorzea timers with chat, toast and popup notifications. Use /waitingway to open settings.",
     "ApplicableVersion": "any",
     "RepoUrl": "https://github.com/baanderson40/Waitingway",
@@ -189,11 +189,11 @@
     "FeedbackMessage": "Please report issues or suggestions via GitHub.",
     "IsHide": false,
     "IsTestingExclusive": false,
-    "DownloadLinkInstall": "https://github.com/baanderson40/Waitingway/releases/download/v0.1.0.0/latest.zip",
-    "DownloadLinkUpdate": "https://github.com/baanderson40/Waitingway/releases/download/v0.1.0.0/latest.zip",
-    "DownloadLinkTesting": "https://github.com/baanderson40/Waitingway/releases/download/v0.1.0.0/latest.zip",
-    "DownloadCount": 8,
-    "LastUpdate": 1798646146,
-    "Changelog": "**Full Changelog**: https://github.com/baanderson40/Waitingway/commits/v0.1.0.0"
+    "DownloadLinkInstall": "https://github.com/baanderson40/Waitingway/releases/download/v0.1.1.0/latest.zip",
+    "DownloadLinkUpdate": "https://github.com/baanderson40/Waitingway/releases/download/v0.1.1.0/latest.zip",
+    "DownloadLinkTesting": "https://github.com/baanderson40/Waitingway/releases/download/v0.1.1.0/latest.zip",
+    "DownloadCount": 9,
+    "LastUpdate": 1798688477,
+    "Changelog": "**Full Changelog**: https://github.com/baanderson40/Waitingway/compare/v0.1.0.0...v0.1.1.0"
   }
 ]
