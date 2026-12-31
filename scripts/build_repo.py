@@ -95,6 +95,24 @@ def read_manifest(zip_bytes: bytes, internal_name: str) -> dict:
         return candidates[0]
 
 
+def clean_changelog(body: str) -> str:
+    """Release body as shown in the Dalamud installer: drop GitHub-only parts.
+
+    Removes the "**Full Changelog**: <link>" line and any "## New Contributors" section
+    from auto-generated notes. The release page keeps them.
+    """
+    lines = []
+    skipping = False
+    for line in body.replace("\r\n", "\n").split("\n"):
+        stripped = line.strip()
+        if stripped.startswith("## "):
+            skipping = stripped.lower() == "## new contributors"
+        if skipping or stripped.startswith("**Full Changelog**"):
+            continue
+        lines.append(line)
+    return "\n".join(lines).strip()
+
+
 def epoch(timestamp: str) -> int:
     return int(datetime.fromisoformat(timestamp.replace("Z", "+00:00")).timestamp())
 
@@ -142,7 +160,7 @@ def build_entry(plugin: dict, previous: dict | None) -> dict:
     entry["DownloadLinkTesting"] = url
     entry["DownloadCount"] = downloads
     entry["LastUpdate"] = epoch(latest.get("published_at") or latest["created_at"])
-    body = (latest.get("body") or "").strip()
+    body = clean_changelog(latest.get("body") or "")
     if body:
         entry["Changelog"] = body[:CHANGELOG_LIMIT]
     else:

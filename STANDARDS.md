@@ -28,7 +28,7 @@ scripts/release.sh <repo-dir> <version>  ──►  (run from here; pushes tag v
 - `plugins.json` lists the published plugins. `build_repo.py` reads it; `release.sh` uses it to find project paths.
 - `update-repo.yml` also runs every 12h (to refresh download counts), on manual dispatch, and when `plugins.json` or `build_repo.py` change.
 - **Never edit `repo.json` by hand.** The workflow overwrites it. If a plugin fails to build an entry, its previous entry is kept.
-- The release changelog is the GitHub release body (auto-generated notes unless you edit the release).
+- The changelog players see in the Dalamud installer is the GitHub release body, written by the release workflow from commit subjects (see [Commit messages](#commit-messages)). `build_repo.py` drops the `**Full Changelog**` link and any `## New Contributors` section before writing `Changelog`.
 
 ### `plugins.json` keys
 
@@ -63,7 +63,7 @@ scripts/release.sh <repo-dir> <version>  ──►  (run from here; pushes tag v
    - `Warning: REPO_DISPATCH_TOKEN is not set ...`: released; `repo.json` updates on the 12h schedule. Fix the secret ([Dispatch token](#dispatch-token)).
    - `Error: dispatch step finished with ...`: released, but the token lacks access or expired.
    - `Warning: repo.json still lists ...`: check the `Update repo.json` run in this repo's Actions.
-5. **Optional:** edit the GitHub release notes. The next `update-repo.yml` run copies them into `Changelog`.
+5. **Optional:** edit the GitHub release notes to reword them. The next `update-repo.yml` run (within 12h) copies the edit into `Changelog`.
 
 Never tag or create releases by hand, and never push all tags (`git push --tags`).
 
@@ -128,7 +128,17 @@ Copy files from [`templates/`](templates/) instead of linking to them, and keep 
 
 - Use the template `release.yml` and `build.yml`, setting only `PROJECT`, `ASSEMBLY` and `TEST_COMMAND`.
 - Release asset is `latest.zip` (DalamudPackager output). Tags are `v<version>`. No testing channel.
-- A repo that needs extra build steps may use a custom workflow (set `workflow` and `asset` in `plugins.json`). It must keep the template's behavior: trigger only on `v*.*.*.*` tags, reject tags not on `main`, check tag = csproj `<Version>`, check the package, and keep a step named exactly **Notify plugin repository** that never skips: it sends the dispatch, or, when the token is empty, emits `::warning::REPO_DISPATCH_TOKEN not set; ...` and succeeds. `release.sh` looks for that step name and warning text.
+- A repo that needs extra build steps may use a custom workflow (set `workflow` and `asset` in `plugins.json`). It must keep the template's behavior: trigger only on `v*.*.*.*` tags, reject tags not on `main`, check tag = csproj `<Version>`, check the package, copy the template's **Build release notes** step and publish with `body_path: release-notes.md`, and keep a step named exactly **Notify plugin repository** that never skips: it sends the dispatch, or, when the token is empty, emits `::warning::REPO_DISPATCH_TOKEN not set; ...` and succeeds. `release.sh` looks for that step name and warning text.
+
+### Commit messages
+
+Use [Conventional Commits](https://www.conventionalcommits.org/): `type(scope): subject`. The release workflow turns commits since the previous tag into the release notes:
+
+- `feat:` → **New**, `fix:` → **Fixed**. Scope and type are dropped and the first letter is capitalized, so `fix(ui): keep window position on reload` becomes `- Keep window position on reload`.
+- Everything else (`chore`, `docs`, `ci`, `build`, `refactor`, `test`, ...) and merge commits are left out.
+- No `feat`/`fix` commits: `Maintenance release: no user-facing changes.` First release: `Initial release.`
+
+Write `feat` and `fix` subjects for players: what changed for them, not how. Keep version bumps in a separate `chore:` commit (e.g. `chore: bump version to 1.2.0.0`) so they don't appear in the notes.
 
 ### README ([`templates/README.md`](templates/README.md))
 
