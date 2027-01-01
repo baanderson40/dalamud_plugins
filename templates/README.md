@@ -18,7 +18,11 @@ One-sentence punchline (same as the manifest Punchline).
 
 1. In game, open `/xlsettings` → **Experimental**.
 2. Under **Custom Plugin Repositories**, add:
-   `https://raw.githubusercontent.com/baanderson40/dalamud_plugins/main/repo.json`
+
+   ```
+   https://raw.githubusercontent.com/baanderson40/dalamud_plugins/main/repo.json
+   ```
+
 3. Save, then install **Display Name** from `/xlplugins`.
 
 ## Requirements
