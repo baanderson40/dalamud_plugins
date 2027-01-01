@@ -144,6 +144,10 @@ Write `feat` and `fix` subjects for players: what changed for them, not how. Kee
 
 Sections: title, icon, punchline, Features, Installation (custom repo URL), Requirements, Usage (commands table), Configuration, Building from source, Support, License. No links to local or private files.
 
+### UI theming ([`UI-THEMING.md`](UI-THEMING.md))
+
+All plugin windows share one look: the same widgets, rounding and spacing, with a dark and a light palette taken from the plugin's icon, plus a Dalamud theme that leaves Dalamud's colours alone. Start from [`templates/ImGuiThemeReference.cs`](templates/ImGuiThemeReference.cs), not another plugin's code. Restyling changes only the look, keeps existing theme ids, and starts with an owner-approved plan (palette, combos that become segments, widgets that change).
+
 ### Waivers
 
 The owner can waive a standard item for a repo, typically a fork where matching the baseline would add drift from upstream. Record each waiver and its reason in that repo (README, AGENTS.md, or a comment next to the setting) so later agents don't flag it again.
