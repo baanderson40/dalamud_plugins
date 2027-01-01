@@ -4,6 +4,11 @@
 
 One-sentence punchline (same as the manifest Punchline).
 
+<!-- Replace REPO with the GitHub repo name and THEME_COLOR with a six-digit hex color (no #). -->
+[![Latest version](https://img.shields.io/github/v/release/baanderson40/REPO?style=for-the-badge&label=Latest%20version&color=THEME_COLOR)](https://github.com/baanderson40/REPO/releases/latest)
+[![Total downloads](https://img.shields.io/github/downloads/baanderson40/REPO/total?style=for-the-badge&label=Total%20downloads&color=THEME_COLOR)](https://github.com/baanderson40/REPO/releases)
+[![Last release](https://img.shields.io/github/release-date/baanderson40/REPO?style=for-the-badge&label=Last%20release&color=THEME_COLOR)](https://github.com/baanderson40/REPO/releases/latest)
+
 ## Features
 
 - Feature one.

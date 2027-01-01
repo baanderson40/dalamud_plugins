@@ -17,6 +17,10 @@ Published in the custom repository above.
 
 ### <img src="https://raw.githubusercontent.com/baanderson40/Aetherial-Eviction/main/images/icon.png" alt="" width="24" height="24" align="absmiddle"> [Aetherial Eviction](https://github.com/baanderson40/Aetherial-Eviction)
 
+[![Latest version](https://img.shields.io/github/v/release/baanderson40/Aetherial-Eviction?style=for-the-badge&label=Latest%20version&color=E0455F)](https://github.com/baanderson40/Aetherial-Eviction/releases/latest)
+[![Total downloads](https://img.shields.io/github/downloads/baanderson40/Aetherial-Eviction/total?style=for-the-badge&label=Total%20downloads&color=E0455F)](https://github.com/baanderson40/Aetherial-Eviction/releases)
+[![Last release](https://img.shields.io/github/release-date/baanderson40/Aetherial-Eviction?style=for-the-badge&label=Last%20release&color=E0455F)](https://github.com/baanderson40/Aetherial-Eviction/releases/latest)
+
 Reduces resource pressure across multiple FFXIV clients:
 
 - Trims the current client's Windows working set.
@@ -24,6 +28,10 @@ Reduces resource pressure across multiple FFXIV clients:
 - Saves window placement across monitors.
 
 ### <img src="https://raw.githubusercontent.com/baanderson40/GatherBuddyEvolved/main/images/icon.png" alt="" width="24" height="24" align="absmiddle"> [Gather Buddy Evolved](https://github.com/baanderson40/GatherBuddyEvolved)
+
+[![Latest version](https://img.shields.io/github/v/release/baanderson40/GatherBuddyEvolved?style=for-the-badge&label=Latest%20version&color=2972B6)](https://github.com/baanderson40/GatherBuddyEvolved/releases/latest)
+[![Total downloads](https://img.shields.io/github/downloads/baanderson40/GatherBuddyEvolved/total?style=for-the-badge&label=Total%20downloads&color=2972B6)](https://github.com/baanderson40/GatherBuddyEvolved/releases)
+[![Last release](https://img.shields.io/github/release-date/baanderson40/GatherBuddyEvolved?style=for-the-badge&label=Last%20release&color=2972B6)](https://github.com/baanderson40/GatherBuddyEvolved/releases/latest)
 
 Fork of GatherBuddyReborn with extended gathering automation:
 
@@ -33,6 +41,10 @@ Fork of GatherBuddyReborn with extended gathering automation:
 
 ### <img src="https://raw.githubusercontent.com/baanderson40/PlotWatch/main/images/icon.png" alt="" width="24" height="24" align="absmiddle"> [PlotWatch](https://github.com/baanderson40/PlotWatch)
 
+[![Latest version](https://img.shields.io/github/v/release/baanderson40/PlotWatch?style=for-the-badge&label=Latest%20version&color=4D7CE0)](https://github.com/baanderson40/PlotWatch/releases/latest)
+[![Total downloads](https://img.shields.io/github/downloads/baanderson40/PlotWatch/total?style=for-the-badge&label=Total%20downloads&color=4D7CE0)](https://github.com/baanderson40/PlotWatch/releases)
+[![Last release](https://img.shields.io/github/release-date/baanderson40/PlotWatch?style=for-the-badge&label=Last%20release&color=4D7CE0)](https://github.com/baanderson40/PlotWatch/releases/latest)
+
 Tracks housing plots and lottery schedules:
 
 - Housing availability data through Paissa.
@@ -40,6 +52,10 @@ Tracks housing plots and lottery schedules:
 - Lottery application and results countdowns with UTC or local-time display.
 
 ### <img src="https://raw.githubusercontent.com/baanderson40/Retainer-Repricer/main/images/icon.png" alt="" width="24" height="24" align="absmiddle"> [Retainer Repricer](https://github.com/baanderson40/Retainer-Repricer)
+
+[![Latest version](https://img.shields.io/github/v/release/baanderson40/Retainer-Repricer?style=for-the-badge&label=Latest%20version&color=1E8763)](https://github.com/baanderson40/Retainer-Repricer/releases/latest)
+[![Total downloads](https://img.shields.io/github/downloads/baanderson40/Retainer-Repricer/total?style=for-the-badge&label=Total%20downloads&color=1E8763)](https://github.com/baanderson40/Retainer-Repricer/releases)
+[![Last release](https://img.shields.io/github/release-date/baanderson40/Retainer-Repricer?style=for-the-badge&label=Last%20release&color=1E8763)](https://github.com/baanderson40/Retainer-Repricer/releases/latest)
 
 Automates retainer marketboard management:
 
@@ -52,12 +68,20 @@ Automates retainer marketboard management:
 
 ### <img src="https://raw.githubusercontent.com/baanderson40/Tradesies/main/images/icon.png" alt="" width="24" height="24" align="absmiddle"> [Tradesies](https://github.com/baanderson40/Tradesies)
 
+[![Latest version](https://img.shields.io/github/v/release/baanderson40/Tradesies?style=for-the-badge&label=Latest%20version&color=005B70)](https://github.com/baanderson40/Tradesies/releases/latest)
+[![Total downloads](https://img.shields.io/github/downloads/baanderson40/Tradesies/total?style=for-the-badge&label=Total%20downloads&color=005B70)](https://github.com/baanderson40/Tradesies/releases)
+[![Last release](https://img.shields.io/github/release-date/baanderson40/Tradesies?style=for-the-badge&label=Last%20release&color=005B70)](https://github.com/baanderson40/Tradesies/releases/latest)
+
 Trades items and gil between your characters:
 
 - A mule character collects items and gil from alts, or hands them out.
 - Uses AutoRetainer for character discovery, Lifestream for relogging and travel, and MappingTheRealm for movement.
 
 ### <img src="https://raw.githubusercontent.com/baanderson40/Waitingway/main/images/icon.png" alt="" width="24" height="24" align="absmiddle"> [Waitingway](https://github.com/baanderson40/Waitingway)
+
+[![Latest version](https://img.shields.io/github/v/release/baanderson40/Waitingway?style=for-the-badge&label=Latest%20version&color=8F46C8)](https://github.com/baanderson40/Waitingway/releases/latest)
+[![Total downloads](https://img.shields.io/github/downloads/baanderson40/Waitingway/total?style=for-the-badge&label=Total%20downloads&color=8F46C8)](https://github.com/baanderson40/Waitingway/releases)
+[![Last release](https://img.shields.io/github/release-date/baanderson40/Waitingway?style=for-the-badge&label=Last%20release&color=8F46C8)](https://github.com/baanderson40/Waitingway/releases/latest)
 
 Displays FFXIV timers in the server info bar:
 
