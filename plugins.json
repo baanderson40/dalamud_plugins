@@ -13,6 +13,10 @@
       "workflow": "publish.yaml"
     },
     {
+      "repo": "baanderson40/Gillionaire",
+      "project": "Gillionaire"
+    },
+    {
       "repo": "baanderson40/PlotWatch",
       "project": "PlotWatch"
     },

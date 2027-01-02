@@ -39,6 +39,18 @@ Fork of GatherBuddyReborn with extended gathering automation:
 - Gathers list items automatically when conditions are met.
 - Automated navigation through NavReborn or MappingTheRealm.
 
+### <img src="https://raw.githubusercontent.com/baanderson40/Gillionaire/main/images/icon.png" alt="" width="24" height="24" align="absmiddle"> [Gillionaire](https://github.com/baanderson40/Gillionaire)
+
+[![Latest version](https://img.shields.io/github/v/release/baanderson40/Gillionaire?style=for-the-badge&label=Latest%20version&color=8C641F)](https://github.com/baanderson40/Gillionaire/releases/latest)
+[![Total downloads](https://img.shields.io/github/downloads/baanderson40/Gillionaire/total?style=for-the-badge&label=Total%20downloads&color=8C641F)](https://github.com/baanderson40/Gillionaire/releases)
+[![Last release](https://img.shields.io/github/release-date/baanderson40/Gillionaire?style=for-the-badge&label=Last%20release&color=8C641F)](https://github.com/baanderson40/Gillionaire/releases/latest)
+
+Tracks gil and Market Board activity across characters:
+
+- Tracks wallets, retainer balances, sales, purchases, and expenses.
+- Compares Market Board prices with Universalis in item tooltips.
+- Consolidates gil through retainer listings and exports ledger history as CSV.
+
 ### <img src="https://raw.githubusercontent.com/baanderson40/PlotWatch/main/images/icon.png" alt="" width="24" height="24" align="absmiddle"> [PlotWatch](https://github.com/baanderson40/PlotWatch)
 
 [![Latest version](https://img.shields.io/github/v/release/baanderson40/PlotWatch?style=for-the-badge&label=Latest%20version&color=4D7CE0)](https://github.com/baanderson40/PlotWatch/releases/latest)
