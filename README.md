@@ -135,15 +135,6 @@ Coordinates Questionable questing with AutoRetainer and Ocean Fishing:
 - Returns to the original character and resumes the saved quest after handoffs.
 - Recovery controls for interrupted handoffs.
 
-### [Tomes & Tides](https://github.com/baanderson40/TomesAndTides)
-
-Coordinates weekly-capped tomestone farming:
-
-- Tracks current-period farming targets and progress.
-- Runs dungeons through AutoDuty.
-- Optional AutoRetainer handoffs between dungeon runs.
-- Dashboard and read-only diagnostic tools.
-
 ### [Unbroken Helper](https://github.com/baanderson40/unbroken-helper)
 
 Provides automation and inspection tools for the Crucible of the Unbroken:
