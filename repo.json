@@ -27,7 +27,7 @@
     "DownloadLinkInstall": "https://github.com/baanderson40/Aetherial-Eviction/releases/download/v0.1.1.0/latest.zip",
     "DownloadLinkUpdate": "https://github.com/baanderson40/Aetherial-Eviction/releases/download/v0.1.1.0/latest.zip",
     "DownloadLinkTesting": "https://github.com/baanderson40/Aetherial-Eviction/releases/download/v0.1.1.0/latest.zip",
-    "DownloadCount": 23,
+    "DownloadCount": 25,
     "LastUpdate": 1798683711
   },
   {
@@ -66,7 +66,7 @@
     "DownloadLinkInstall": "https://github.com/baanderson40/GatherBuddyEvolved/releases/download/v7.5.0.0/GatherBuddyEvolved.zip",
     "DownloadLinkUpdate": "https://github.com/baanderson40/GatherBuddyEvolved/releases/download/v7.5.0.0/GatherBuddyEvolved.zip",
     "DownloadLinkTesting": "https://github.com/baanderson40/GatherBuddyEvolved/releases/download/v7.5.0.0/GatherBuddyEvolved.zip",
-    "DownloadCount": 20,
+    "DownloadCount": 21,
     "LastUpdate": 1798657488
   },
   {
@@ -96,7 +96,7 @@
     "DownloadLinkInstall": "https://github.com/baanderson40/Gillionaire/releases/download/v0.1.0.0/latest.zip",
     "DownloadLinkUpdate": "https://github.com/baanderson40/Gillionaire/releases/download/v0.1.0.0/latest.zip",
     "DownloadLinkTesting": "https://github.com/baanderson40/Gillionaire/releases/download/v0.1.0.0/latest.zip",
-    "DownloadCount": 4,
+    "DownloadCount": 6,
     "LastUpdate": 1798864373,
     "Changelog": "Initial release."
   },
@@ -127,7 +127,7 @@
     "DownloadLinkInstall": "https://github.com/baanderson40/PlotWatch/releases/download/v0.1.1.0/latest.zip",
     "DownloadLinkUpdate": "https://github.com/baanderson40/PlotWatch/releases/download/v0.1.1.0/latest.zip",
     "DownloadLinkTesting": "https://github.com/baanderson40/PlotWatch/releases/download/v0.1.1.0/latest.zip",
-    "DownloadCount": 22,
+    "DownloadCount": 23,
     "LastUpdate": 1798687079
   },
   {
@@ -157,7 +157,7 @@
     "DownloadLinkInstall": "https://github.com/baanderson40/Retainer-Repricer/releases/download/v1.5.0.0/latest.zip",
     "DownloadLinkUpdate": "https://github.com/baanderson40/Retainer-Repricer/releases/download/v1.5.0.0/latest.zip",
     "DownloadLinkTesting": "https://github.com/baanderson40/Retainer-Repricer/releases/download/v1.5.0.0/latest.zip",
-    "DownloadCount": 215,
+    "DownloadCount": 217,
     "LastUpdate": 1798756252,
     "Changelog": "New:\n- Keep a set amount in inventory and list only the surplus\n\nFixed:\n- Resume after a disconnect during a post-AR run"
   },
@@ -189,7 +189,7 @@
     "DownloadLinkInstall": "https://github.com/baanderson40/Tradesies/releases/download/v0.1.0.0/latest.zip",
     "DownloadLinkUpdate": "https://github.com/baanderson40/Tradesies/releases/download/v0.1.0.0/latest.zip",
     "DownloadLinkTesting": "https://github.com/baanderson40/Tradesies/releases/download/v0.1.0.0/latest.zip",
-    "DownloadCount": 20,
+    "DownloadCount": 21,
     "LastUpdate": 1798654839
   },
   {
@@ -219,7 +219,7 @@
     "DownloadLinkInstall": "https://github.com/baanderson40/Waitingway/releases/download/v0.1.1.0/latest.zip",
     "DownloadLinkUpdate": "https://github.com/baanderson40/Waitingway/releases/download/v0.1.1.0/latest.zip",
     "DownloadLinkTesting": "https://github.com/baanderson40/Waitingway/releases/download/v0.1.1.0/latest.zip",
-    "DownloadCount": 22,
+    "DownloadCount": 23,
     "LastUpdate": 1798688477
   }
 ]
