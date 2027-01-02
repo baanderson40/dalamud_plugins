@@ -41,9 +41,9 @@ Fork of GatherBuddyReborn with extended gathering automation:
 
 ### <img src="https://raw.githubusercontent.com/baanderson40/Gillionaire/main/images/icon.png" alt="" width="24" height="24" align="absmiddle"> [Gillionaire](https://github.com/baanderson40/Gillionaire)
 
-[![Latest version](https://img.shields.io/github/v/release/baanderson40/Gillionaire?style=for-the-badge&label=Latest%20version&color=8C641F)](https://github.com/baanderson40/Gillionaire/releases/latest)
-[![Total downloads](https://img.shields.io/github/downloads/baanderson40/Gillionaire/total?style=for-the-badge&label=Total%20downloads&color=8C641F)](https://github.com/baanderson40/Gillionaire/releases)
-[![Last release](https://img.shields.io/github/release-date/baanderson40/Gillionaire?style=for-the-badge&label=Last%20release&color=8C641F)](https://github.com/baanderson40/Gillionaire/releases/latest)
+[![Latest version](https://img.shields.io/github/v/release/baanderson40/Gillionaire?style=for-the-badge&label=Latest%20version&color=2D2B28)](https://github.com/baanderson40/Gillionaire/releases/latest)
+[![Total downloads](https://img.shields.io/github/downloads/baanderson40/Gillionaire/total?style=for-the-badge&label=Total%20downloads&color=2D2B28)](https://github.com/baanderson40/Gillionaire/releases)
+[![Last release](https://img.shields.io/github/release-date/baanderson40/Gillionaire?style=for-the-badge&label=Last%20release&color=2D2B28)](https://github.com/baanderson40/Gillionaire/releases/latest)
 
 Tracks gil and Market Board activity across characters:
 
